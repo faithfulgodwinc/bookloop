@@ -136,6 +136,12 @@ def admin_page(actor: dict) -> None:
                     "Backup and reset"])
 
     with tabs[0]:
+        import os
+        mounted = os.path.ismount(config.STORAGE_DIR)
+        st.markdown(f"**Data storage:** `{config.STORAGE_DIR}` - "
+                    + ("persistent volume mounted" if mounted
+                       else "not a mounted volume (data resets on redeploy)")
+                    + f" - {db.data_mode()} data created {ui.fmt_date(db.data_since(), True)} WAT")
         c1, c2, c3 = st.columns(3)
         c1.markdown("**Users by status**")
         c1.table(ov["users_by_status"])
