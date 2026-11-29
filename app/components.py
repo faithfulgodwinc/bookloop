@@ -160,12 +160,14 @@ def auth_prompt(action_text: str | None, key: str, on_success_rerun: bool = True
 
 def signup_form(key: str, on_success_rerun: bool = True) -> None:
     st.caption("No confirmation email. You will be signed in straight away.")
-    schools = services.list_schools()
+    schools = [s for s in services.list_schools() if (s.get("kind") or "school") == "school"]
     school_names = [s["name"] for s in schools] + ["My school is not listed"]
     with st.form(f"{key}_signup", border=False):
         name = st.text_input("Full name", key=f"{key}_su_name")
         role = st.selectbox("I am a", ["Student", "School Admin", "Recycler"],
-                            key=f"{key}_su_role")
+                            key=f"{key}_su_role",
+                            help="School Admin also covers anyone hosting a pickup point, such "
+                                 "as a librarian or an NGO centre lead.")
         email = st.text_input("Email", key=f"{key}_su_email")
         pw = st.text_input("Password (at least 6 characters)", type="password",
                            key=f"{key}_su_pw")
@@ -209,9 +211,14 @@ def signup_form(key: str, on_success_rerun: bool = True) -> None:
 
 
 def add_school_form(key: str, user: dict | None) -> None:
-    """Pilot: testers add their own school as a pickup point (verified later by an admin)."""
+    """Testers add their own school or a community hub as a pickup point (verified later)."""
+    kinds = list(config.POINT_KINDS)
     with st.form(key, border=False):
-        name = st.text_input("School name", key=f"{key}_name")
+        kind = st.selectbox("Type of pickup point", kinds,
+                            format_func=lambda k: config.POINT_KINDS[k], key=f"{key}_kind",
+                            help="Community hubs keep BookLoop working in school holidays and "
+                                 "for students whose school hasn't joined.")
+        name = st.text_input("Name", key=f"{key}_name")
         state = st.selectbox("State", config.STATES, index=None, placeholder="Choose a state",
                              key=f"{key}_state")
         lga_options = sorted({lg for s in location.LGAS.values() for lg in s})
@@ -219,14 +226,16 @@ def add_school_form(key: str, user: dict | None) -> None:
                            placeholder="Choose or type your LGA", key=f"{key}_lga")
         label = st.text_input("Where exactly is the handover? (e.g. Library entrance)",
                               value="Main gate", key=f"{key}_label")
-        ok = st.form_submit_button("Add school")
+        hours = st.text_input("Opening hours", value="Mon-Fri, 2-4 pm", key=f"{key}_hours")
+        ok = st.form_submit_button("Add pickup point")
     if ok:
         try:
             s = services.add_school(name=name, state=state, lga=lga or "",
                                     pickup_point_label=label or "Main gate",
                                     created_by=(user or {}).get("user_id"),
-                                    make_admin=bool(user and user["role"] == "school_admin"))
-            if user and not user.get("school_id"):
+                                    make_admin=bool(user and user["role"] == "school_admin"),
+                                    kind=kind, pickup_hours=hours)
+            if user and not user.get("school_id") and kind == "school":
                 services.update_profile(user["user_id"], school_id=s["school_id"],
                                         state=s["state"])
             flash(f"{s['name']} added as a pickup point.")

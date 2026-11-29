@@ -248,7 +248,7 @@ CREATE TABLE IF NOT EXISTS ImpactSnapshots (
 );
 """
 
-TABLES = ["ImpactSnapshots", "Settings", "GirlsFirstLog", "SponsorLedger", "Wishlist",
+TABLES = ["PickupHelpers", "ImpactSnapshots", "Settings", "GirlsFirstLog", "SponsorLedger", "Wishlist",
           "Disputes", "Ratings", "AdminQueue", "AuditLog", "Notifications", "LoopPoints",
           "RecycleItems", "RecyclePickups", "Payouts", "Payments", "OrderHistory", "Orders",
           "Listings", "Recyclers", "Books", "Users", "Schools"]
@@ -284,6 +284,8 @@ def init_db(force: bool = False, mode: str | None = None) -> None:
     mode = mode or config.DEFAULT_DATA_MODE
     with _init_lock:
         if not force and db_ready():
+            with connect() as conn:
+                migrate(conn)  # upgrade a live database in place, keeping its data
             return
         conn = connect()
         try:
@@ -299,6 +301,7 @@ def init_db(force: bool = False, mode: str | None = None) -> None:
                 load_seed(conn)
             conn.execute("INSERT OR REPLACE INTO Settings VALUES ('data_mode', ?)", (mode,))
             conn.execute("INSERT OR REPLACE INTO Settings VALUES ('data_since', ?)", (now_iso(),))
+            migrate(conn)
             conn.commit()
             conn.execute("PRAGMA foreign_keys = ON")
         finally:
@@ -605,3 +608,34 @@ def backup_zip() -> bytes:
                     if p.is_file():
                         z.write(p, f"uploads/{p.name}")
     return buf.getvalue()
+
+
+# --------------------------------------------------------------------------------------
+# Migrations: additive and idempotent, so a live database upgrades in place on deploy.
+# Never drop or rewrite existing data here.
+# --------------------------------------------------------------------------------------
+
+def _columns(conn, table: str) -> set[str]:
+    return {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+
+
+def migrate(conn: sqlite3.Connection) -> None:
+    # v2: pickup points can be community hubs, not only schools
+    if "kind" not in _columns(conn, "Schools"):
+        conn.execute("ALTER TABLE Schools ADD COLUMN kind TEXT NOT NULL DEFAULT 'school'")
+    # v2: several helpers per pickup point (librarian, prefects, volunteers)
+    conn.execute("""CREATE TABLE IF NOT EXISTS PickupHelpers (
+        helper_id INTEGER PRIMARY KEY,
+        school_id INTEGER NOT NULL REFERENCES Schools(school_id),
+        user_id INTEGER NOT NULL REFERENCES Users(user_id),
+        added_by INTEGER, created_at TEXT NOT NULL,
+        UNIQUE (school_id, user_id))""")
+    # v2: handover mode recorded on each order (staffed desk or self-service)
+    if "handover_mode" not in _columns(conn, "Orders"):
+        conn.execute("ALTER TABLE Orders ADD COLUMN handover_mode TEXT")
+    if "drop_reminded" not in _columns(conn, "Orders"):
+        conn.execute("ALTER TABLE Orders ADD COLUMN drop_reminded INTEGER DEFAULT 0")
+    conn.execute("INSERT OR IGNORE INTO Settings VALUES ('school_fee_pct', ?)",
+                 (str(config.SCHOOL_FEE_PCT),))
+    conn.execute("INSERT OR IGNORE INTO Settings VALUES ('schema_version', '2')")
+    conn.execute("UPDATE Settings SET value='2' WHERE key='schema_version'")

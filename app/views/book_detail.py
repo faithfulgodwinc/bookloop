@@ -109,7 +109,8 @@ with right:
             else:
                 with st.container(border=True):
                     st.markdown("**Confirm before you pay**")
-                    split = rules.split_price(lst["asking_price_ngn"], services.commission_pct())
+                    split = rules.split_price(lst["asking_price_ngn"], services.commission_pct(),
+                                              services.school_fee_pct())
                     vmax = services.max_vouchers(user, lst["asking_price_ngn"])
                     vouchers = 0
                     if vmax:
@@ -117,18 +118,20 @@ with right:
                             f"Use Loop Points vouchers (100 points = ₦100 off, up to {vmax})",
                             min_value=0, max_value=vmax, value=0, step=1)
                     pays = split["price_ngn"] - vouchers * config.VOUCHER_VALUE_NGN
+                    fee = split["school_fee_ngn"]
                     st.table({"Item": ["Book price", "BookLoop commission (included in the price)",
-                                       "School fee", "Points voucher", "You pay"],
+                                       "Pickup point fee (included in the price)",
+                                       "Points voucher", "You pay"],
                               "Amount": [rules.naira(split["price_ngn"]),
                                          rules.naira(split["commission_ngn"]),
-                                         "₦0 (partner school)",
+                                         rules.naira(fee) if fee else "₦0 (partner pickup point)",
                                          f"- {rules.naira(vouchers * 100)}", rules.naira(pays)]})
                     dist = (f"{lst['distance_km']:.1f} km from you ({lst['range_label']})"
                             if lst["distance_km"] is not None else lst["area_label"])
                     st.markdown(f"**Pickup:** {lst['pickup_school']} - {lst['pickup_point_label']}"
                                 f", {lst['area_label']}. Pickup distance: {dist}.")
-                    st.caption("After payment you get a 4-digit pickup code. Show it to the school "
-                               "admin when you collect the book.")
+                    st.caption("After payment you get a 4-digit pickup code. Meet the seller at "
+                               "the pickup point and show it, or collect from the desk.")
                     confirm = st.checkbox(f"I will collect this book at {lst['pickup_school']}")
                     c1, c2 = st.columns(2)
                     if c1.button("Reserve and go to simulated checkout", type="primary",

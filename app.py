@@ -56,8 +56,9 @@ pages = {
     "Your account": [
         page("my_books", "My books", ":material/library_books:", visible=bool(user)),
         page("profile", "Profile", ":material/person:", visible=bool(user)),
-        page("school_admin", "School admin", ":material/school:",
-             visible=role in ("school_admin", "platform_admin")),
+        page("school_admin", "Pickup point desk", ":material/storefront:",
+             visible=role in ("school_admin", "platform_admin")
+             or bool(user and services.managed_points(user))),
         page("admin", admin_title, ":material/admin_panel_settings:",
              visible=role in ("platform_admin", "sponsor", "recycler")),
         page("book", "Book", ":material/menu_book:", visible=False),

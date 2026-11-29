@@ -153,7 +153,7 @@ elif step == 4:
     school_name = st.selectbox("School pickup point", names, index=idx,
                                placeholder="Choose your school", key="sell_school")
     school = next((s for s in schools if s["name"] == school_name), None)
-    with st.expander("My school is not listed", expanded=not schools):
+    with st.expander("My school or pickup point is not listed", expanded=not schools):
         ui.add_school_form("sell_add_school", user)
     if school:
         d["pickup_school_id"] = school["school_id"]

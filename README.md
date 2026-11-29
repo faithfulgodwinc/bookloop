@@ -54,6 +54,33 @@ start in sample mode.
 testers to use a first name only if they prefer (leaderboards already show first name + initial),
 and never to photograph anything but the book. Payments stay simulated in both modes.
 
+## Built to scale: pickup points, not one teacher per school
+
+Handover safety comes from public, staffed places, but no single person can block a handover:
+
+* **Self-service handover (default).** Buyer and seller meet at the pickup point; the buyer
+  shows their 4-digit code and the seller types it into My books. That completes the sale,
+  records the payout and awards points. No staff time needed. The buyer can still report a
+  problem within 7 days, which goes to the pickup point's desk.
+* **Pickup point desk.** For books left at a counter, and for disputes. Run by the point's
+  host (its School Admin) **and any number of helpers** - a librarian, prefects, volunteers -
+  added by email on the desk's Helpers tab. Helpers handle drop-offs, codes and disputes; only
+  the host approves student badges and manages helpers.
+* **Community hubs.** A pickup point can be a school, library, NGO centre, place of worship,
+  bookshop or community centre - so BookLoop keeps working in school holidays and for students
+  whose school hasn't joined.
+* **Bulk onboarding.** Admin > Schools > Import many pickup points (CSV: name, state, lga,
+  kind, handover_spot, hours, lat, lon) onboards an NGO network or an education board's school
+  list in one step.
+* **Sustainability.** Admin > Settings > pickup point fee (0-4%) pays the school or hub that
+  hosts each handover, so hosting is worth their time (production plan: 8% commission + 4% fee,
+  seller keeps 88%). Recycling payouts go to the school cluster.
+* **Bottleneck watch.** Admin > Overview lists pickup points with paid books not handed over
+  after 3 days; sellers get an automatic reminder after 2 days and unhanded books are refunded
+  after 7.
+* **Safe upgrades.** Database changes are additive migrations that run on boot
+  (`db.migrate`), so new versions deploy onto the live volume without losing data.
+
 ## Demo accounts (one-tap logins in both modes)
 
 | Login | Password | Role / lands on |

@@ -68,7 +68,20 @@ PRICE_MAX_INTERVAL_PCT = 0.40  # FR-18 / ML-02: wider interval -> rule price
 COMMISSION_PCT = 8          # admin setting, allowed 5-10
 COMMISSION_PCT_MIN = 5
 COMMISSION_PCT_MAX = 10
-SCHOOL_FEE_PCT = 0          # demo: partner schools charge nothing
+SCHOOL_FEE_PCT = 0          # pickup-point handling fee; admin setting 0-4 (production default 4)
+SCHOOL_FEE_PCT_MAX = 4
+
+# ---- Pickup points (scaling: schools plus community hubs) -----------------------------
+POINT_KINDS = {
+    "school": "School",
+    "library": "Library",
+    "ngo_centre": "NGO centre",
+    "place_of_worship": "Place of worship",
+    "bookshop": "Bookshop",
+    "community_centre": "Community centre",
+}
+STALLED_HANDOVER_DAYS = 3   # paid but not handed over -> shown to admin as a bottleneck
+SELLER_DROP_REMINDER_DAYS = 2
 RECYCLER_COORDINATION_FEE_PCT = 10  # Section 9.2
 
 # ---- Orders (FR-23, FR-24) ---------------------------------------------------

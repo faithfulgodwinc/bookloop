@@ -152,6 +152,19 @@ def admin_page(actor: dict) -> None:
         st.markdown("**Recycle pools by cluster**")
         st.dataframe(ov["pools"], hide_index=True)
         st.metric("Sponsor fund balance", rules.naira(services.sponsor_balance()))
+        st.markdown(f"**Stalled handovers** (paid, not handed over after "
+                    f"{config.STALLED_HANDOVER_DAYS} days)")
+        stalled = services.stalled_handovers()
+        if stalled:
+            st.dataframe([{"Pickup point": r["pickup_point"],
+                           "Type": config.POINT_KINDS.get(r["kind"] or "school", "School"),
+                           "State": r["state"], "Waiting": r["waiting"],
+                           "Oldest payment": ui.fmt_date(r["oldest_paid"])} for r in stalled],
+                         hide_index=True)
+            st.caption("Bottleneck signal: add helpers at these points or a community hub "
+                       "nearby. Sellers get an automatic reminder after 2 days.")
+        else:
+            st.caption("No stalled handovers.")
         st.markdown("**Dispute queue**")
         if ov["disputes"]:
             st.dataframe(ov["disputes"], hide_index=True)
@@ -265,12 +278,29 @@ def admin_page(actor: dict) -> None:
         elif schools:
             st.caption("Every school has pickup coordinates. New schools start at their LGA "
                        "centre - set the exact school location when you verify it.")
-        with st.expander("Add a school"):
+        with st.expander("Add one pickup point"):
             ui.add_school_form("admin_add_school", None)
+        with st.expander("Import many pickup points (CSV)"):
+            st.caption("For onboarding a whole network at once (an NGO's centres, an education "
+                       "board's school list). Columns: name, state, lga, and optionally kind "
+                       "(school, library, ngo_centre, place_of_worship, bookshop, "
+                       "community_centre), handover_spot, hours, lat, lon. Imported points are "
+                       "marked verified. Names already listed in the same state are skipped.")
+            up = st.file_uploader("CSV file", type=["csv"], key="import_points")
+            if up is not None and st.button("Import pickup points", type="primary"):
+                import csv as _csv
+                import io as _io
+                text = up.getvalue().decode("utf-8-sig", errors="replace")
+                result = services.import_pickup_points(
+                    actor, list(_csv.DictReader(_io.StringIO(text))))
+                st.success(f"{result['added']} added, {result['skipped']} already listed.")
+                for err in result["errors"][:20]:
+                    st.caption(err)
         if not schools:
-            st.caption("No schools yet. Testers add their school when they sign up.")
+            st.caption("No pickup points yet. Testers add their school when they sign up.")
         else:
-            st.dataframe(schools, hide_index=True)
+            st.dataframe([{**s, "kind": config.POINT_KINDS.get(s.get("kind") or "school")}
+                          for s in schools], hide_index=True)
             sname = st.selectbox("Edit school", [s["name"] for s in schools])
             s = next(x for x in schools if x["name"] == sname)
             with st.form("school_form"):
@@ -332,8 +362,18 @@ def admin_page(actor: dict) -> None:
         if st.button("Save commission"):
             services.set_commission(actor, pct)
             st.success("Saved. New orders use this commission.")
-        st.caption(f"School fee: {config.SCHOOL_FEE_PCT}% (partner schools, demo). CO2 factor "
-                   f"{config.CO2_KG_PER_KG_PAPER} kg CO2e per kg paper (modelling assumption).")
+        fee = st.number_input("Pickup point fee % (paid to the school or hub that hosts the "
+                              "handover)", min_value=0.0,
+                              max_value=float(config.SCHOOL_FEE_PCT_MAX), step=0.5,
+                              value=float(services.school_fee_pct()))
+        if st.button("Save pickup point fee"):
+            services.set_school_fee(actor, fee)
+            st.success("Saved. New orders use this fee.")
+        st.caption("Sustainability: commission funds BookLoop; the pickup point fee pays the "
+                   "schools and hubs that host handovers, so hosting is worth their time. "
+                   "Production plan: 8% commission + 4% pickup point fee = seller keeps 88%. "
+                   f"CO2 factor {config.CO2_KG_PER_KG_PAPER} kg CO2e per kg paper (modelling "
+                   "assumption).")
 
     with tabs[10]:
         st.caption("Append-only. Rows cannot be edited or deleted.")

@@ -56,7 +56,7 @@ with st.form("profile"):
         ui.flash("Profile saved.")
         st.rerun()
 
-with st.expander("My school is not listed - add it", expanded=not user.get("school_id")):
+with st.expander("Add a school or community pickup point", expanded=not user.get("school_id")):
     ui.add_school_form("profile_add_school", user)
 
 st.subheader("Location", divider="green")

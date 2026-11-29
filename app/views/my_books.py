@@ -32,6 +32,23 @@ def order_card(o: dict, viewer: str) -> None:
                        f"{rules.naira(p['amount_kobo'] // 100)}. {config.SIM_LABEL}")
         if viewer == "buyer" and o["status"] in ("paid_simulated", "dropped_at_school"):
             st.markdown(f"Pickup code: **{o['pickup_code']}**")
+            st.caption("Show this code to the seller when you meet at the pickup point, or to "
+                       "the desk helper if the seller left the book there.")
+        if viewer == "seller" and o["status"] in ("paid_simulated", "dropped_at_school"):
+            with st.form(f"handover_{o['order_id']}", border=True):
+                st.markdown("**Hand over in person**")
+                st.caption(f"Meet the buyer at {o['pickup_school']} ({o['pickup_point_label']}, "
+                           f"{o['pickup_hours']}). Ask for their 4-digit code and type it here.")
+                code = st.text_input("Buyer's pickup code", max_chars=4,
+                                     key=f"hc_{o['order_id']}")
+                if st.form_submit_button("Complete handover", type="primary"):
+                    try:
+                        services.seller_confirm_handover(o["order_id"], user, code)
+                        ui.flash("Handover complete. Your simulated payout is recorded and you "
+                                 "earned 50 points.")
+                        st.rerun()
+                    except services.ServiceError as exc:
+                        st.error(str(exc))
         if viewer == "seller":
             if o["payout"]:
                 po = o["payout"]

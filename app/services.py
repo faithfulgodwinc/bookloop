@@ -226,14 +226,17 @@ def list_schools(verified_only: bool = False) -> list[dict]:
 
 def add_school(*, name: str, state: str, lga: str, created_by: int | None = None,
                pickup_point_label: str = "Main gate", make_admin: bool = False,
-               lat: float | None = None, lon: float | None = None) -> dict:
+               lat: float | None = None, lon: float | None = None, kind: str = "school",
+               pickup_hours: str = "Mon-Fri, 2-4 pm") -> dict:
     """Pilot: a tester adds their own school as a pickup point. It is usable at once and
     shows 'not yet verified' until a Platform Admin checks it (FR-42 style badge, not a gate).
     Coordinates default to the LGA centre (approximate) so distances work straight away."""
     name = (name or "").strip()
     lga = (lga or "").strip()
     if len(name) < 3 or state not in config.STATES or not lga:
-        raise ServiceError("Enter the school name, its state and its LGA.")
+        raise ServiceError("Enter the pickup point's name, its state and its LGA.")
+    if kind not in config.POINT_KINDS:
+        kind = "school"
     with db.connect() as conn:
         dup = conn.execute("SELECT school_id FROM Schools WHERE lower(name)=lower(?) AND state=?",
                            (name, state)).fetchone()
@@ -245,15 +248,143 @@ def add_school(*, name: str, state: str, lga: str, created_by: int | None = None
     with db.connect() as conn:
         cur = conn.execute(
             "INSERT INTO Schools (name, state, lga, cluster_id, pickup_point_label, pickup_hours,"
-            " admin_user_id, verified, lat, lon) VALUES (?,?,?,?,?,?,?,0,?,?)",
-            (name, state, lga, cluster, pickup_point_label, "Mon-Fri, 2-4 pm",
-             created_by if make_admin else None, lat, lon))
+            " admin_user_id, verified, lat, lon, kind) VALUES (?,?,?,?,?,?,?,0,?,?,?)",
+            (name, state, lga, cluster, pickup_point_label, pickup_hours or "Mon-Fri, 2-4 pm",
+             created_by if make_admin else None, lat, lon, kind))
         sid = cur.lastrowid
-    log_audit(created_by, "school_added", "school", sid, f"{name}, {lga}, {state}")
+    log_audit(created_by, "school_added", "school", sid,
+              f"{config.POINT_KINDS[kind]}: {name}, {lga}, {state}")
     queue_admin("school_verification", "school", sid,
-                f"New pickup point added by a tester: {name}, {lga}, {state}. Check it and its "
-                "location." + ("" if lat is not None else " It has no coordinates yet."))
+                f"New {config.POINT_KINDS[kind].lower()} pickup point: {name}, {lga}, {state}. "
+                "Check it and its location." + ("" if lat is not None else
+                                                 " It has no coordinates yet."))
     return get_school(sid)
+
+
+# ---- Pickup points: hosts and helpers (scaling beyond one teacher per school) ---------
+
+def point_kind_label(point: dict | None) -> str:
+    return config.POINT_KINDS.get((point or {}).get("kind") or "school", "School")
+
+
+def managed_points(user: dict | None) -> list[dict]:
+    """Pickup points this user can run: platform admin -> all; school admin of a point;
+    or a helper added to it."""
+    if not user:
+        return []
+    if user.get("role") == "platform_admin":
+        return list_schools()
+    with db.connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM Schools WHERE admin_user_id=? OR school_id IN "
+            "(SELECT school_id FROM PickupHelpers WHERE user_id=?) OR (? = 'school_admin' AND "
+            "school_id=?) ORDER BY name",
+            (user["user_id"], user["user_id"], user.get("role"), user.get("school_id"))).fetchall()
+    return [dict(r) for r in rows]
+
+
+def is_point_host(user: dict, school_id: int) -> bool:
+    """Host = the point's School Admin (or platform admin). Hosts manage helpers and badges."""
+    if user.get("role") == "platform_admin":
+        return True
+    point = get_school(school_id) or {}
+    if point.get("admin_user_id") == user["user_id"]:
+        return True
+    return user.get("role") == "school_admin" and user.get("school_id") == school_id
+
+
+def is_point_helper(user: dict, school_id: int) -> bool:
+    with db.connect() as conn:
+        return bool(conn.execute("SELECT 1 FROM PickupHelpers WHERE school_id=? AND user_id=?",
+                                 (school_id, user["user_id"])).fetchone())
+
+
+def helpers_for(school_id: int) -> list[dict]:
+    with db.connect() as conn:
+        rows = conn.execute(
+            "SELECT h.helper_id, h.user_id, h.created_at, u.full_name, u.role, u.email "
+            "FROM PickupHelpers h JOIN Users u ON u.user_id=h.user_id WHERE h.school_id=? "
+            "ORDER BY h.created_at", (school_id,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def add_helper(actor: dict, school_id: int, email: str) -> dict:
+    if not is_point_host(actor, school_id):
+        raise ServiceError("Only this pickup point's host can add helpers.")
+    target = get_user_by_email(email)
+    if not target:
+        raise ServiceError("No account uses that email yet. Ask them to sign up first - it "
+                           "takes under a minute.")
+    if target.get("status") == "suspended":
+        raise ServiceError("That account is suspended.")
+    with db.connect() as conn:
+        conn.execute("INSERT OR IGNORE INTO PickupHelpers (school_id, user_id, added_by, "
+                     "created_at) VALUES (?,?,?,?)",
+                     (school_id, target["user_id"], actor["user_id"], now_iso()))
+    point = get_school(school_id)
+    log_audit(actor["user_id"], "helper_added", "school", school_id, target["email"])
+    notify(target["user_id"], "helper_added",
+           {"message": f"You are now a pickup helper at {point['name']}. Open 'Pickup point "
+                       "desk' to confirm drop-offs and handovers."})
+    return target
+
+
+def remove_helper(actor: dict, school_id: int, user_id: int) -> None:
+    if not is_point_host(actor, school_id):
+        raise ServiceError("Only this pickup point's host can remove helpers.")
+    with db.connect() as conn:
+        conn.execute("DELETE FROM PickupHelpers WHERE school_id=? AND user_id=?",
+                     (school_id, user_id))
+    log_audit(actor["user_id"], "helper_removed", "school", school_id, str(user_id))
+
+
+def update_point_details(actor: dict, school_id: int, *, pickup_point_label: str,
+                         pickup_hours: str) -> None:
+    if not is_point_host(actor, school_id):
+        raise ServiceError("Only this pickup point's host can change its details.")
+    if not (pickup_point_label or "").strip() or not (pickup_hours or "").strip():
+        raise ServiceError("Enter where the handover happens and the opening hours.")
+    with db.connect() as conn:
+        conn.execute("UPDATE Schools SET pickup_point_label=?, pickup_hours=? WHERE school_id=?",
+                     (pickup_point_label.strip(), pickup_hours.strip(), school_id))
+    log_audit(actor["user_id"], "point_details_changed", "school", school_id,
+              f"{pickup_point_label} / {pickup_hours}")
+
+
+def import_pickup_points(actor: dict, rows: list[dict]) -> dict:
+    """Bulk onboarding from a CSV (an NGO network or an education board's school list).
+    Columns: name, state, lga, kind (optional), handover_spot (optional), hours (optional),
+    lat and lon (optional). Imported points are verified, because an admin uploaded them."""
+    if actor.get("role") != "platform_admin":
+        raise ServiceError(config.ACCESS_DENIED)
+    added, skipped, errors = 0, 0, []
+    for i, raw in enumerate(rows, start=2):
+        r = {str(k).strip().lower(): (str(v).strip() if v is not None else "")
+             for k, v in raw.items()}
+        try:
+            lat = float(r["lat"]) if r.get("lat") else None
+            lon = float(r["lon"]) if r.get("lon") else None
+            before = len(list_schools())
+            point = add_school(name=r.get("name", ""), state=r.get("state", ""),
+                               lga=r.get("lga", ""), created_by=actor["user_id"],
+                               pickup_point_label=r.get("handover_spot") or "Main gate",
+                               pickup_hours=r.get("hours") or "Mon-Fri, 2-4 pm",
+                               kind=r.get("kind") or "school", lat=lat, lon=lon)
+            if len(list_schools()) == before:
+                skipped += 1
+                continue
+            with db.connect() as conn:
+                conn.execute("UPDATE Schools SET verified=1 WHERE school_id=?",
+                             (point["school_id"],))
+                conn.execute("UPDATE AdminQueue SET status='resolved', resolved_at=?, "
+                             "resolved_by=? WHERE kind='school_verification' AND ref_id=?",
+                             (now_iso(), actor["user_id"], point["school_id"]))
+            added += 1
+        except (ServiceError, ValueError) as exc:
+            errors.append(f"Row {i}: {exc}")
+    log_audit(actor["user_id"], "pickup_points_imported", "school", None,
+              f"{added} added, {skipped} already existed, {len(errors)} errors")
+    return {"added": added, "skipped": skipped, "errors": errors}
 
 
 def link_user_school(actor: dict, user_id: int, school_id: int | None,
@@ -913,7 +1044,7 @@ def create_order(buyer: dict, listing_id: int, buyer_loc: dict | None = None,
     ok, reason = can_reserve(buyer, lst)
     if not ok:
         raise ServiceError(reason)
-    split = rules.split_price(lst["asking_price_ngn"], commission_pct())
+    split = rules.split_price(lst["asking_price_ngn"], commission_pct(), school_fee_pct())
     vouchers = max(0, min(int(vouchers), max_vouchers(buyer, lst["asking_price_ngn"])))
     voucher_ngn = vouchers * config.VOUCHER_VALUE_NGN
     km = location.distance_km((buyer_loc["lat"], buyer_loc["lon"]) if buyer_loc else None,
@@ -1033,15 +1164,21 @@ def next_action_text(o: dict, viewer_id: int) -> str:
                 if buyer else "Waiting for the buyer's simulated payment.")
     if st_ == "paid_simulated":
         friday = _next_weekday(now().date(), config.PICKUP_WEEKDAY)
-        return (f"Waiting for the seller to drop the book at {school}." if buyer
-                else f"Drop the book at {school} by {friday:%A %d %b}.")
+        return (f"Meet the seller at {school} ({o['pickup_point_label']}, "
+                f"{o['pickup_hours']}) and show code {o['pickup_code']}, or wait for the "
+                "seller to leave it at the desk." if buyer
+                else f"Meet the buyer at {school} and type in their 4-digit code below, or "
+                     f"leave the book at the desk by {friday:%A %d %b}.")
     if st_ == "dropped_at_school":
         return (f"Collect your book at {school} ({o['pickup_point_label']}). Show pickup code "
                 f"{o['pickup_code']}." if buyer else "The buyer will collect it with their code.")
     if st_ in ("collected", "completed", "payout_simulated_recorded"):
+        if buyer and o.get("handover_mode") == "self_service":
+            return ("Done. Check the book - if it is not as described, use Report a problem "
+                    "within 7 days.")
         return "All done. Thank you for keeping a book in use."
     if st_ == "disputed":
-        return "A school admin is reviewing this order."
+        return "The pickup point's host is reviewing this order."
     if st_ in ("refund_pending", "refunded"):
         return "This order was refunded in full through the simulated refund."
     return "No action needed."
@@ -1103,7 +1240,41 @@ def complete_with_code(order_id: int, code: str, actor: dict) -> dict:
         transition(conn, order_id, "collect", actor["user_id"], "Pickup code matched")
         transition(conn, order_id, "complete", actor["user_id"], "Handover complete")
         conn.execute("UPDATE Listings SET status='sold' WHERE listing_id=?", (o["listing_id"],))
-    # FR-26 completion effects
+        conn.execute("UPDATE Orders SET handover_mode=COALESCE(handover_mode,'desk') WHERE "
+                     "order_id=?", (order_id,))
+    return _completion_effects(order_id)
+
+
+def seller_confirm_handover(order_id: int, seller: dict, code: str) -> dict:
+    """Self-service handover: buyer and seller meet at the pickup point, the buyer shows
+    their 4-digit code and the seller types it in. No staff needed; staff handle only
+    exceptions (the buyer can still report a problem within 7 days)."""
+    o = get_order(order_id)
+    if not o or o["seller_id"] != seller["user_id"]:
+        raise ServiceError(config.ACCESS_DENIED)
+    if o["status"] not in ("paid_simulated", "dropped_at_school"):
+        raise ServiceError("This order is not waiting for a handover.")
+    if (code or "").strip() != o["pickup_code"]:
+        raise ServiceError("That code does not match. Ask the buyer to open My books and show "
+                           "you their pickup code.")
+    with db.connect() as conn:
+        if o["status"] == "paid_simulated":
+            transition(conn, order_id, "drop", seller["user_id"],
+                       "Self-service: seller at the pickup point", notify_parties=False)
+        transition(conn, order_id, "collect", seller["user_id"],
+                   "Self-service: buyer's code matched")
+        transition(conn, order_id, "complete", seller["user_id"], "Handover complete")
+        conn.execute("UPDATE Orders SET handover_mode='self_service', condition_result="
+                     "COALESCE(condition_result, 'Checked by buyer') WHERE order_id=?",
+                     (order_id,))
+        conn.execute("UPDATE Listings SET status='sold' WHERE listing_id=?", (o["listing_id"],))
+    return _completion_effects(order_id)
+
+
+def _completion_effects(order_id: int) -> dict:
+    """FR-26: simulated payout, points, rating prompts. Runs once per order."""
+    from app import payments
+    o = get_order(order_id)
     payments.pay_seller(order_id)
     award_points(o["seller_id"], config.POINTS_SALE, "sale_complete", "order", order_id)
     award_points(o["buyer_id"], config.POINTS_BUY, "buy_complete", "order", order_id)
@@ -1118,10 +1289,13 @@ def complete_with_code(order_id: int, code: str, actor: dict) -> dict:
     return get_order(order_id)
 
 
-def _require_school_authority(actor: dict, school_id: int) -> None:
-    if actor.get("role") == "platform_admin":
+def _require_school_authority(actor: dict, school_id: int,
+                              allow_helpers: bool = True) -> None:
+    """Hosts (the point's School Admin) and platform admins always; helpers for day-to-day
+    desk work (drop-offs, codes, disputes), but not for student badges."""
+    if is_point_host(actor, school_id):
         return
-    if actor.get("role") == "school_admin" and actor.get("school_id") == school_id:
+    if allow_helpers and is_point_helper(actor, school_id):
         return
     raise ServiceError(config.ACCESS_DENIED)
 
@@ -1856,7 +2030,7 @@ def decide_verification(actor: dict, user_id: int, approve: bool, reason: str = 
     target = get_user(user_id)
     if not target:
         raise ServiceError("We could not find that student.")
-    _require_school_authority(actor, target["school_id"])
+    _require_school_authority(actor, target["school_id"], allow_helpers=False)
     if not approve and not (reason or "").strip():
         raise ServiceError("Add a reason so the student knows what to fix.")
     status = "badge_verified" if approve else "badge_rejected"
@@ -1905,8 +2079,45 @@ def school_totals(school_id: int) -> dict:
         kg = conn.execute("SELECT COALESCE(SUM(i.est_kg),0) FROM RecycleItems i JOIN Users u ON "
                           "u.user_id=i.contributor_id WHERE u.school_id=?",
                           (school_id,)).fetchone()[0]
+        fees = conn.execute(f"SELECT COALESCE(SUM(school_fee_ngn),0) FROM Orders WHERE "
+                            f"pickup_school_id=? AND status IN {COMPLETED}",
+                            (school_id,)).fetchone()[0]
+        self_service = conn.execute(f"SELECT COUNT(*) FROM Orders WHERE pickup_school_id=? AND "
+                                    f"handover_mode='self_service' AND status IN {COMPLETED}",
+                                    (school_id,)).fetchone()[0]
     return {"books_sold": sold, "live_listings": live, "students": students,
-            "kg_contributed": round(kg, 1)}
+            "kg_contributed": round(kg, 1), "fees_earned": int(fees),
+            "self_service_handovers": self_service}
+
+
+def stalled_handovers(days: int = config.STALLED_HANDOVER_DAYS) -> list[dict]:
+    """Bottleneck watch: paid orders still not handed over after N days, per pickup point."""
+    cutoff = iso(now() - timedelta(days=days))
+    with db.connect() as conn:
+        rows = conn.execute(
+            "SELECT s.name AS pickup_point, s.kind, s.state, COUNT(*) AS waiting, "
+            "MIN(o.paid_at) AS oldest_paid FROM Orders o JOIN Schools s ON "
+            "s.school_id=o.pickup_school_id WHERE o.status IN ('paid_simulated',"
+            "'dropped_at_school') AND o.paid_at < ? AND o.is_seed_history=0 "
+            "GROUP BY s.school_id ORDER BY waiting DESC", (cutoff,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def school_fee_pct() -> float:
+    with db.connect() as conn:
+        r = conn.execute("SELECT value FROM Settings WHERE key='school_fee_pct'").fetchone()
+    return float(r[0]) if r else config.SCHOOL_FEE_PCT
+
+
+def set_school_fee(actor: dict, pct: float) -> None:
+    """Sustainability: pickup points (schools, hubs) earn a handling share of each sale."""
+    if actor.get("role") != "platform_admin":
+        raise ServiceError(config.ACCESS_DENIED)
+    if not 0 <= pct <= config.SCHOOL_FEE_PCT_MAX:
+        raise ServiceError("The pickup-point fee must be between 0% and 4%.")
+    with db.connect() as conn:
+        conn.execute("INSERT OR REPLACE INTO Settings VALUES ('school_fee_pct', ?)", (str(pct),))
+    log_audit(actor["user_id"], "school_fee_changed", "settings", None, f"{pct}%")
 
 
 def admin_overview() -> dict:
@@ -2151,6 +2362,18 @@ def run_maintenance(force: bool = False) -> None:
                              {"message": f"Order #{r['order_id']}: collect your book within 24 "
                                          "hours or it will be refunded.",
                               "order_id": r["order_id"]})
+        undropped = conn.execute(
+            "SELECT o.order_id, o.seller_id, s.name AS point FROM Orders o JOIN Schools s ON "
+            "s.school_id=o.pickup_school_id WHERE o.status='paid_simulated' AND "
+            "COALESCE(o.drop_reminded,0)=0 AND o.is_seed_history=0 AND o.paid_at < ?",
+            (iso(t - timedelta(days=config.SELLER_DROP_REMINDER_DAYS)),)).fetchall()
+        for r in undropped:
+            conn.execute("UPDATE Orders SET drop_reminded=1 WHERE order_id=?", (r["order_id"],))
+            _notify_conn(conn, r["seller_id"], "drop_reminder",
+                         {"message": f"Order #{r['order_id']}: your buyer has paid. Meet them at "
+                                     f"{r['point']} and type in their code, or leave the book at "
+                                     "the desk. Unhanded books are refunded after 7 days.",
+                          "order_id": r["order_id"]})
         expiring = conn.execute(
             "SELECT listing_id, seller_id FROM Listings WHERE status='live' AND expiry_warned=0 "
             "AND created_at < ?", (iso(t - timedelta(days=config.LISTING_EXPIRY_WARNING_DAY)),)
