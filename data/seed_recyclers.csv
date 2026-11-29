@@ -1,0 +1,7 @@
+recycler_id,business_name,contact_name,phone,state,clusters_served,rate_per_kg_ngn,verified,lat,lon,verification_note,user_id
+1,GreenPaper Recyclers Ltd,Bisi Lawal,,Lagos,"[""Lagos-Mainland"", ""Lagos-Island""]",80,1,6.58,3.37,Seed recycler - verified for the demo,6
+2,Lagoon Paper Recovery,Kunle Bakare,,Lagos,"[""Lagos-Island"", ""Lagos-Mainland""]",75,1,6.47,3.4,Seed recycler - verified for the demo,
+3,Sahel Fibre Recyclers,Aminu Bello,,Kano,"[""Kano-City""]",70,1,12.02,8.53,Seed recycler - verified for the demo,30
+4,Garden City Paper Co,Ibiye George,,Rivers,"[""Port Harcourt""]",85,1,4.83,7.02,Seed recycler - verified for the demo,
+5,Capital Paper Recovery,Hauwa Musa,,FCT,"[""Abuja""]",95,1,9.06,7.47,Seed recycler - verified for the demo,
+6,Heartland Recycling,Obinna Nwosu,,Imo,"[""Owerri""]",90,1,5.49,7.04,Seed recycler - verified for the demo,

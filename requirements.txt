@@ -1,0 +1,11 @@
+# App runtime (SRS 8.4 minimum pins, raised to the versions the prototype was built and tested with).
+streamlit>=1.64
+pandas>=2.0
+numpy>=1.26
+# Pinned exactly so the committed model .pkl files load on any machine (rule fallback otherwise).
+scikit-learn==1.9.1
+joblib>=1.3
+matplotlib>=3.8
+Pillow>=10.0
+requests>=2.31
+pytest>=8.0

@@ -1,0 +1,201 @@
+book_id,title,author,subject,class_level,exam_tag,publisher,edition_year,isbn,new_price_ngn,est_weight_kg,price_source,level,cover_path
+1,New General Mathematics for SSS 1,Various (seed),Mathematics,SSS 1,None,Various (seed),2017,SEED-001,7500,0.55,seed,sss,data/covers/book_001.png
+2,Comprehensive English Language for Schools and Colleges,Various (seed),English Language,SSS 2,WAEC,Various (seed),2016,SEED-002,6800,0.55,seed,exam,data/covers/book_002.png
+3,Modern Biology for Senior Secondary Schools,Various (seed),Biology,SSS 3,WAEC,Various (seed),2020,SEED-003,8500,0.55,seed,exam,data/covers/book_003.png
+4,New School Chemistry for Senior Secondary Schools,Various (seed),Chemistry,SSS 2,None,Various (seed),2019,SEED-004,8000,0.55,seed,sss,data/covers/book_004.png
+5,New School Physics for Senior Secondary Schools,Various (seed),Physics,SSS 1,None,Various (seed),2019,SEED-005,8200,0.55,seed,sss,data/covers/book_005.png
+6,JAMB Past Questions and Answers - Use of English,Various (seed),English Language,SSS 3,JAMB,Various (seed),2018,SEED-006,5500,0.55,seed,exam,data/covers/book_006.png
+7,WAEC Past Questions and Answers - Mathematics,Various (seed),Mathematics,SSS 3,WAEC,Various (seed),2017,SEED-007,5000,0.55,seed,exam,data/covers/book_007.png
+8,Intensive English for Junior Secondary Schools Book 2,Various (seed),English Language,JSS 2,None,Various (seed),2024,SEED-008,4200,0.45,seed,jss,data/covers/book_008.png
+9,Essential Mathematics for Junior Secondary Schools Book 3,Various (seed),Mathematics,JSS 3,None,Various (seed),2017,SEED-009,4500,0.45,seed,jss,data/covers/book_009.png
+10,Basic Science and Technology for Primary Schools Book 5,Various (seed),Basic Science,Primary 5,None,Various (seed),2022,SEED-010,3200,0.35,seed,primary,data/covers/book_010.png
+11,Quantitative Reasoning for Primary Schools Book 6,Various (seed),Mathematics,Primary 6,None,Various (seed),2016,SEED-011,3000,0.35,seed,primary,data/covers/book_011.png
+12,Exam Focus Literature in English,Various (seed),Literature in English,SSS 3,WAEC,Various (seed),2016,SEED-012,4800,0.55,seed,exam,data/covers/book_012.png
+13,Primary English for Nigerian Schools Book 4,Various (seed),English Language,Primary 4,None,Various (seed),2019,SEED-013,2700,0.35,seed,primary,data/covers/book_013.png
+14,New Method Mathematics for Primary Schools Book 4,Various (seed),Mathematics,Primary 4,None,Various (seed),2024,SEED-014,3200,0.35,seed,primary,data/covers/book_014.png
+15,Basic Science and Technology for Primary Schools Book 4,Various (seed),Basic Science,Primary 4,None,Various (seed),2016,SEED-015,4400,0.35,seed,primary,data/covers/book_015.png
+16,Social Studies for Primary Schools Book 4,Various (seed),Social Studies,Primary 4,None,Various (seed),2019,SEED-016,4200,0.35,seed,primary,data/covers/book_016.png
+17,Civic Education for Primary Schools Book 4,Various (seed),Civic Education,Primary 4,None,Various (seed),2024,SEED-017,4500,0.35,seed,primary,data/covers/book_017.png
+18,Primary Agricultural Science Book 4,Various (seed),Agricultural Science,Primary 4,None,Various (seed),2019,SEED-018,3800,0.35,seed,primary,data/covers/book_018.png
+19,Computer Studies for Primary Schools Book 4,Various (seed),Computer Studies,Primary 4,None,Various (seed),2020,SEED-019,3900,0.35,seed,primary,data/covers/book_019.png
+20,Religious Studies for Primary Schools Book 4,Various (seed),CRS/IRS,Primary 4,None,Various (seed),2018,SEED-020,2500,0.35,seed,primary,data/covers/book_020.png
+21,Yoruba Akayege for Primary Schools Book 4,Various (seed),Yoruba,Primary 4,None,Various (seed),2021,SEED-021,3800,0.35,seed,primary,data/covers/book_021.png
+22,Hausa for Primary Schools Book 4,Various (seed),Hausa,Primary 4,None,Various (seed),2018,SEED-022,3300,0.35,seed,primary,data/covers/book_022.png
+23,Igbo Amaka for Primary Schools Book 4,Various (seed),Igbo,Primary 4,None,Various (seed),2021,SEED-023,3100,0.35,seed,primary,data/covers/book_023.png
+24,Basic Technology for Primary Schools Book 4,Various (seed),Basic Technology,Primary 4,None,Various (seed),2017,SEED-024,2800,0.35,seed,primary,data/covers/book_024.png
+25,Quantitative Reasoning for Primary Schools Book 4,Various (seed),Mathematics,Primary 4,None,Various (seed),2017,SEED-025,3700,0.35,seed,primary,data/covers/book_025.png
+26,Verbal Reasoning for Primary Schools Book 4,Various (seed),English Language,Primary 4,None,Various (seed),2021,SEED-026,3600,0.35,seed,primary,data/covers/book_026.png
+27,Primary Mathematics Workbook Book 4,Various (seed),Mathematics,Primary 4,None,Various (seed),2020,SEED-027,4400,0.35,seed,primary,data/covers/book_027.png
+28,Comprehension and Composition for Primary Schools Book 4,Various (seed),English Language,Primary 4,None,Various (seed),2023,SEED-028,2600,0.35,seed,primary,data/covers/book_028.png
+29,Basic Science Workbook for Primary Schools Book 4,Various (seed),Basic Science,Primary 4,None,Various (seed),2017,SEED-029,4200,0.35,seed,primary,data/covers/book_029.png
+30,Nigerian History for Primary Schools Book 4,Various (seed),Social Studies,Primary 4,None,Various (seed),2017,SEED-030,3700,0.35,seed,primary,data/covers/book_030.png
+31,Security Education for Primary Schools Book 4,Various (seed),Civic Education,Primary 4,None,Various (seed),2020,SEED-031,4200,0.35,seed,primary,data/covers/book_031.png
+32,Cultural and Creative Arts for Primary Schools Book 4,Various (seed),Social Studies,Primary 4,None,Various (seed),2021,SEED-032,4500,0.35,seed,primary,data/covers/book_032.png
+33,Phonics and Reading for Primary Schools Book 4,Various (seed),English Language,Primary 4,None,Various (seed),2019,SEED-033,4300,0.35,seed,primary,data/covers/book_033.png
+34,Primary English for Nigerian Schools Book 5,Various (seed),English Language,Primary 5,None,Various (seed),2016,SEED-034,2700,0.35,seed,primary,data/covers/book_034.png
+35,New Method Mathematics for Primary Schools Book 5,Various (seed),Mathematics,Primary 5,None,Various (seed),2020,SEED-035,3200,0.35,seed,primary,data/covers/book_035.png
+36,Social Studies for Primary Schools Book 5,Various (seed),Social Studies,Primary 5,None,Various (seed),2019,SEED-036,2700,0.35,seed,primary,data/covers/book_036.png
+37,Civic Education for Primary Schools Book 5,Various (seed),Civic Education,Primary 5,None,Various (seed),2022,SEED-037,2800,0.35,seed,primary,data/covers/book_037.png
+38,Primary Agricultural Science Book 5,Various (seed),Agricultural Science,Primary 5,None,Various (seed),2023,SEED-038,3300,0.35,seed,primary,data/covers/book_038.png
+39,Computer Studies for Primary Schools Book 5,Various (seed),Computer Studies,Primary 5,None,Various (seed),2021,SEED-039,4500,0.35,seed,primary,data/covers/book_039.png
+40,Religious Studies for Primary Schools Book 5,Various (seed),CRS/IRS,Primary 5,None,Various (seed),2021,SEED-040,3000,0.35,seed,primary,data/covers/book_040.png
+41,Yoruba Akayege for Primary Schools Book 5,Various (seed),Yoruba,Primary 5,None,Various (seed),2019,SEED-041,3600,0.35,seed,primary,data/covers/book_041.png
+42,Hausa for Primary Schools Book 5,Various (seed),Hausa,Primary 5,None,Various (seed),2017,SEED-042,3300,0.35,seed,primary,data/covers/book_042.png
+43,Igbo Amaka for Primary Schools Book 5,Various (seed),Igbo,Primary 5,None,Various (seed),2018,SEED-043,4400,0.35,seed,primary,data/covers/book_043.png
+44,Basic Technology for Primary Schools Book 5,Various (seed),Basic Technology,Primary 5,None,Various (seed),2019,SEED-044,4200,0.35,seed,primary,data/covers/book_044.png
+45,Quantitative Reasoning for Primary Schools Book 5,Various (seed),Mathematics,Primary 5,None,Various (seed),2023,SEED-045,3000,0.35,seed,primary,data/covers/book_045.png
+46,Verbal Reasoning for Primary Schools Book 5,Various (seed),English Language,Primary 5,None,Various (seed),2020,SEED-046,3700,0.35,seed,primary,data/covers/book_046.png
+47,Primary Mathematics Workbook Book 5,Various (seed),Mathematics,Primary 5,None,Various (seed),2024,SEED-047,4500,0.35,seed,primary,data/covers/book_047.png
+48,Comprehension and Composition for Primary Schools Book 5,Various (seed),English Language,Primary 5,None,Various (seed),2021,SEED-048,3200,0.35,seed,primary,data/covers/book_048.png
+49,Basic Science Workbook for Primary Schools Book 5,Various (seed),Basic Science,Primary 5,None,Various (seed),2019,SEED-049,2600,0.35,seed,primary,data/covers/book_049.png
+50,Nigerian History for Primary Schools Book 5,Various (seed),Social Studies,Primary 5,None,Various (seed),2021,SEED-050,2600,0.35,seed,primary,data/covers/book_050.png
+51,Security Education for Primary Schools Book 5,Various (seed),Civic Education,Primary 5,None,Various (seed),2020,SEED-051,3700,0.35,seed,primary,data/covers/book_051.png
+52,Cultural and Creative Arts for Primary Schools Book 5,Various (seed),Social Studies,Primary 5,None,Various (seed),2019,SEED-052,2700,0.35,seed,primary,data/covers/book_052.png
+53,Phonics and Reading for Primary Schools Book 5,Various (seed),English Language,Primary 5,None,Various (seed),2021,SEED-053,4300,0.35,seed,primary,data/covers/book_053.png
+54,Primary English for Nigerian Schools Book 6,Various (seed),English Language,Primary 6,None,Various (seed),2023,SEED-054,3100,0.35,seed,primary,data/covers/book_054.png
+55,New Method Mathematics for Primary Schools Book 6,Various (seed),Mathematics,Primary 6,None,Various (seed),2023,SEED-055,3700,0.35,seed,primary,data/covers/book_055.png
+56,Basic Science and Technology for Primary Schools Book 6,Various (seed),Basic Science,Primary 6,None,Various (seed),2020,SEED-056,2900,0.35,seed,primary,data/covers/book_056.png
+57,Social Studies for Primary Schools Book 6,Various (seed),Social Studies,Primary 6,None,Various (seed),2019,SEED-057,2900,0.35,seed,primary,data/covers/book_057.png
+58,Civic Education for Primary Schools Book 6,Various (seed),Civic Education,Primary 6,None,Various (seed),2024,SEED-058,4200,0.35,seed,primary,data/covers/book_058.png
+59,Primary Agricultural Science Book 6,Various (seed),Agricultural Science,Primary 6,None,Various (seed),2022,SEED-059,3300,0.35,seed,primary,data/covers/book_059.png
+60,Computer Studies for Primary Schools Book 6,Various (seed),Computer Studies,Primary 6,None,Various (seed),2022,SEED-060,4300,0.35,seed,primary,data/covers/book_060.png
+61,Religious Studies for Primary Schools Book 6,Various (seed),CRS/IRS,Primary 6,None,Various (seed),2019,SEED-061,3600,0.35,seed,primary,data/covers/book_061.png
+62,Yoruba Akayege for Primary Schools Book 6,Various (seed),Yoruba,Primary 6,None,Various (seed),2024,SEED-062,2900,0.35,seed,primary,data/covers/book_062.png
+63,Hausa for Primary Schools Book 6,Various (seed),Hausa,Primary 6,None,Various (seed),2017,SEED-063,4000,0.35,seed,primary,data/covers/book_063.png
+64,Igbo Amaka for Primary Schools Book 6,Various (seed),Igbo,Primary 6,None,Various (seed),2017,SEED-064,2600,0.35,seed,primary,data/covers/book_064.png
+65,Basic Technology for Primary Schools Book 6,Various (seed),Basic Technology,Primary 6,None,Various (seed),2018,SEED-065,2900,0.35,seed,primary,data/covers/book_065.png
+66,Verbal Reasoning for Primary Schools Book 6,Various (seed),English Language,Primary 6,None,Various (seed),2017,SEED-066,3800,0.35,seed,primary,data/covers/book_066.png
+67,Primary Mathematics Workbook Book 6,Various (seed),Mathematics,Primary 6,None,Various (seed),2022,SEED-067,3700,0.35,seed,primary,data/covers/book_067.png
+68,Comprehension and Composition for Primary Schools Book 6,Various (seed),English Language,Primary 6,None,Various (seed),2023,SEED-068,4400,0.35,seed,primary,data/covers/book_068.png
+69,Basic Science Workbook for Primary Schools Book 6,Various (seed),Basic Science,Primary 6,None,Various (seed),2020,SEED-069,4100,0.35,seed,primary,data/covers/book_069.png
+70,Nigerian History for Primary Schools Book 6,Various (seed),Social Studies,Primary 6,None,Various (seed),2016,SEED-070,4200,0.35,seed,primary,data/covers/book_070.png
+71,Intensive English for Junior Secondary Schools Book 1,Various (seed),English Language,JSS 1,None,Various (seed),2017,SEED-071,5600,0.45,seed,jss,data/covers/book_071.png
+72,Essential Mathematics for Junior Secondary Schools Book 1,Various (seed),Mathematics,JSS 1,None,Various (seed),2024,SEED-072,5600,0.45,seed,jss,data/covers/book_072.png
+73,Basic Science for Junior Secondary Schools Book 1,Various (seed),Basic Science,JSS 1,None,Various (seed),2020,SEED-073,5900,0.45,seed,jss,data/covers/book_073.png
+74,Basic Technology for Junior Secondary Schools Book 1,Various (seed),Basic Technology,JSS 1,None,Various (seed),2021,SEED-074,5900,0.45,seed,jss,data/covers/book_074.png
+75,Social Studies for Junior Secondary Schools Book 1,Various (seed),Social Studies,JSS 1,None,Various (seed),2020,SEED-075,3800,0.45,seed,jss,data/covers/book_075.png
+76,Civic Education for Junior Secondary Schools Book 1,Various (seed),Civic Education,JSS 1,None,Various (seed),2018,SEED-076,4800,0.45,seed,jss,data/covers/book_076.png
+77,Agricultural Science for Junior Secondary Schools Book 1,Various (seed),Agricultural Science,JSS 1,None,Various (seed),2016,SEED-077,4900,0.45,seed,jss,data/covers/book_077.png
+78,Business Studies for Junior Secondary Schools Book 1,Various (seed),Business Studies,JSS 1,None,Various (seed),2020,SEED-078,5800,0.45,seed,jss,data/covers/book_078.png
+79,Computer Studies for Junior Secondary Schools Book 1,Various (seed),Computer Studies,JSS 1,None,Various (seed),2018,SEED-079,5100,0.45,seed,jss,data/covers/book_079.png
+80,Religious Studies for Junior Secondary Schools Book 1,Various (seed),CRS/IRS,JSS 1,None,Various (seed),2017,SEED-080,5100,0.45,seed,jss,data/covers/book_080.png
+81,Yoruba for Junior Secondary Schools Book 1,Various (seed),Yoruba,JSS 1,None,Various (seed),2020,SEED-081,5500,0.45,seed,jss,data/covers/book_081.png
+82,Hausa for Junior Secondary Schools Book 1,Various (seed),Hausa,JSS 1,None,Various (seed),2024,SEED-082,5500,0.45,seed,jss,data/covers/book_082.png
+83,Igbo for Junior Secondary Schools Book 1,Various (seed),Igbo,JSS 1,None,Various (seed),2019,SEED-083,5400,0.45,seed,jss,data/covers/book_083.png
+84,New Concept Mathematics for Junior Secondary Schools Book 1,Various (seed),Mathematics,JSS 1,None,Various (seed),2021,SEED-084,3900,0.45,seed,jss,data/covers/book_084.png
+85,Junior English Project Book 1,Various (seed),English Language,JSS 1,None,Various (seed),2018,SEED-085,5900,0.45,seed,jss,data/covers/book_085.png
+86,Cultural and Creative Arts for Junior Secondary Schools Book 1,Various (seed),Social Studies,JSS 1,None,Various (seed),2024,SEED-086,5200,0.45,seed,jss,data/covers/book_086.png
+87,Security Education for Junior Secondary Schools Book 1,Various (seed),Civic Education,JSS 1,None,Various (seed),2021,SEED-087,3500,0.45,seed,jss,data/covers/book_087.png
+88,Essential Mathematics for Junior Secondary Schools Book 2,Various (seed),Mathematics,JSS 2,None,Various (seed),2016,SEED-088,5000,0.45,seed,jss,data/covers/book_088.png
+89,Basic Science for Junior Secondary Schools Book 2,Various (seed),Basic Science,JSS 2,None,Various (seed),2021,SEED-089,3800,0.45,seed,jss,data/covers/book_089.png
+90,Basic Technology for Junior Secondary Schools Book 2,Various (seed),Basic Technology,JSS 2,None,Various (seed),2020,SEED-090,6000,0.45,seed,jss,data/covers/book_090.png
+91,Social Studies for Junior Secondary Schools Book 2,Various (seed),Social Studies,JSS 2,None,Various (seed),2016,SEED-091,4200,0.45,seed,jss,data/covers/book_091.png
+92,Civic Education for Junior Secondary Schools Book 2,Various (seed),Civic Education,JSS 2,None,Various (seed),2017,SEED-092,4200,0.45,seed,jss,data/covers/book_092.png
+93,Agricultural Science for Junior Secondary Schools Book 2,Various (seed),Agricultural Science,JSS 2,None,Various (seed),2023,SEED-093,3700,0.45,seed,jss,data/covers/book_093.png
+94,Business Studies for Junior Secondary Schools Book 2,Various (seed),Business Studies,JSS 2,None,Various (seed),2024,SEED-094,3700,0.45,seed,jss,data/covers/book_094.png
+95,Computer Studies for Junior Secondary Schools Book 2,Various (seed),Computer Studies,JSS 2,None,Various (seed),2018,SEED-095,5900,0.45,seed,jss,data/covers/book_095.png
+96,Religious Studies for Junior Secondary Schools Book 2,Various (seed),CRS/IRS,JSS 2,None,Various (seed),2023,SEED-096,3900,0.45,seed,jss,data/covers/book_096.png
+97,Yoruba for Junior Secondary Schools Book 2,Various (seed),Yoruba,JSS 2,None,Various (seed),2018,SEED-097,5200,0.45,seed,jss,data/covers/book_097.png
+98,Hausa for Junior Secondary Schools Book 2,Various (seed),Hausa,JSS 2,None,Various (seed),2024,SEED-098,4300,0.45,seed,jss,data/covers/book_098.png
+99,Igbo for Junior Secondary Schools Book 2,Various (seed),Igbo,JSS 2,None,Various (seed),2022,SEED-099,5400,0.45,seed,jss,data/covers/book_099.png
+100,New Concept Mathematics for Junior Secondary Schools Book 2,Various (seed),Mathematics,JSS 2,None,Various (seed),2024,SEED-100,4100,0.45,seed,jss,data/covers/book_100.png
+101,Junior English Project Book 2,Various (seed),English Language,JSS 2,None,Various (seed),2019,SEED-101,5900,0.45,seed,jss,data/covers/book_101.png
+102,Cultural and Creative Arts for Junior Secondary Schools Book 2,Various (seed),Social Studies,JSS 2,None,Various (seed),2020,SEED-102,5700,0.45,seed,jss,data/covers/book_102.png
+103,Security Education for Junior Secondary Schools Book 2,Various (seed),Civic Education,JSS 2,None,Various (seed),2021,SEED-103,4700,0.45,seed,jss,data/covers/book_103.png
+104,Intensive English for Junior Secondary Schools Book 3,Various (seed),English Language,JSS 3,None,Various (seed),2024,SEED-104,4900,0.45,seed,jss,data/covers/book_104.png
+105,Basic Science for Junior Secondary Schools Book 3,Various (seed),Basic Science,JSS 3,None,Various (seed),2017,SEED-105,4900,0.45,seed,jss,data/covers/book_105.png
+106,Basic Technology for Junior Secondary Schools Book 3,Various (seed),Basic Technology,JSS 3,None,Various (seed),2019,SEED-106,4200,0.45,seed,jss,data/covers/book_106.png
+107,Social Studies for Junior Secondary Schools Book 3,Various (seed),Social Studies,JSS 3,None,Various (seed),2021,SEED-107,3700,0.45,seed,jss,data/covers/book_107.png
+108,Civic Education for Junior Secondary Schools Book 3,Various (seed),Civic Education,JSS 3,None,Various (seed),2024,SEED-108,3500,0.45,seed,jss,data/covers/book_108.png
+109,Agricultural Science for Junior Secondary Schools Book 3,Various (seed),Agricultural Science,JSS 3,None,Various (seed),2019,SEED-109,4200,0.45,seed,jss,data/covers/book_109.png
+110,Business Studies for Junior Secondary Schools Book 3,Various (seed),Business Studies,JSS 3,None,Various (seed),2017,SEED-110,3500,0.45,seed,jss,data/covers/book_110.png
+111,Computer Studies for Junior Secondary Schools Book 3,Various (seed),Computer Studies,JSS 3,None,Various (seed),2016,SEED-111,5700,0.45,seed,jss,data/covers/book_111.png
+112,Religious Studies for Junior Secondary Schools Book 3,Various (seed),CRS/IRS,JSS 3,None,Various (seed),2017,SEED-112,4200,0.45,seed,jss,data/covers/book_112.png
+113,Yoruba for Junior Secondary Schools Book 3,Various (seed),Yoruba,JSS 3,None,Various (seed),2021,SEED-113,3600,0.45,seed,jss,data/covers/book_113.png
+114,Comprehensive English Language for Schools and Colleges - SSS 1,Various (seed),English Language,SSS 1,None,Various (seed),2024,SEED-114,5400,0.55,seed,sss,data/covers/book_114.png
+115,Modern Biology for Senior Secondary Schools - SSS 1,Various (seed),Biology,SSS 1,None,Various (seed),2020,SEED-115,8000,0.55,seed,sss,data/covers/book_115.png
+116,New School Chemistry for Senior Secondary Schools - SSS 1,Various (seed),Chemistry,SSS 1,None,Various (seed),2019,SEED-116,11200,0.55,seed,sss,data/covers/book_116.png
+117,New School Physics for Senior Secondary Schools - SSS 1,Various (seed),Physics,SSS 1,None,Various (seed),2018,SEED-117,11900,0.55,seed,sss,data/covers/book_117.png
+118,Further Mathematics for Senior Secondary Schools - SSS 1,Various (seed),Further Mathematics,SSS 1,None,Various (seed),2019,SEED-118,11000,0.55,seed,sss,data/covers/book_118.png
+119,Comprehensive Economics for Senior Secondary Schools - SSS 1,Various (seed),Economics,SSS 1,None,Various (seed),2023,SEED-119,10000,0.55,seed,sss,data/covers/book_119.png
+120,Comprehensive Government for Senior Secondary Schools - SSS 1,Various (seed),Government,SSS 1,None,Various (seed),2019,SEED-120,7600,0.55,seed,sss,data/covers/book_120.png
+121,Literature in English for Senior Secondary Schools - SSS 1,Various (seed),Literature in English,SSS 1,None,Various (seed),2017,SEED-121,5600,0.55,seed,sss,data/covers/book_121.png
+122,Agricultural Science for Senior Secondary Schools - SSS 1,Various (seed),Agricultural Science,SSS 1,None,Various (seed),2022,SEED-122,9200,0.55,seed,sss,data/covers/book_122.png
+123,Certificate Physical and Human Geography - SSS 1,Various (seed),Geography,SSS 1,None,Various (seed),2022,SEED-123,7200,0.55,seed,sss,data/covers/book_123.png
+124,Simplified and Amplified Financial Accounting - SSS 1,Various (seed),Accounting,SSS 1,None,Various (seed),2023,SEED-124,7600,0.55,seed,sss,data/covers/book_124.png
+125,Civic Education for Senior Secondary Schools - SSS 1,Various (seed),Civic Education,SSS 1,None,Various (seed),2016,SEED-125,9600,0.55,seed,sss,data/covers/book_125.png
+126,Computer Studies for Senior Secondary Schools - SSS 1,Various (seed),Computer Studies,SSS 1,None,Various (seed),2017,SEED-126,9300,0.55,seed,sss,data/covers/book_126.png
+127,Christian and Islamic Religious Studies for SSS 1,Various (seed),CRS/IRS,SSS 1,None,Various (seed),2022,SEED-127,5300,0.55,seed,sss,data/covers/book_127.png
+128,Yoruba for Senior Secondary Schools - SSS 1,Various (seed),Yoruba,SSS 1,None,Various (seed),2021,SEED-128,9600,0.55,seed,sss,data/covers/book_128.png
+129,Hausa for Senior Secondary Schools - SSS 1,Various (seed),Hausa,SSS 1,None,Various (seed),2019,SEED-129,5600,0.55,seed,sss,data/covers/book_129.png
+130,Igbo for Senior Secondary Schools - SSS 1,Various (seed),Igbo,SSS 1,None,Various (seed),2019,SEED-130,6200,0.55,seed,sss,data/covers/book_130.png
+131,New General Mathematics for SSS 2,Various (seed),Mathematics,SSS 2,None,Various (seed),2023,SEED-131,8400,0.55,seed,sss,data/covers/book_131.png
+132,Comprehensive English Language for Schools and Colleges - SSS 2,Various (seed),English Language,SSS 2,None,Various (seed),2022,SEED-132,5800,0.55,seed,sss,data/covers/book_132.png
+133,Modern Biology for Senior Secondary Schools - SSS 2,Various (seed),Biology,SSS 2,None,Various (seed),2020,SEED-133,7300,0.55,seed,sss,data/covers/book_133.png
+134,New School Chemistry for Senior Secondary Schools - SSS 2,Various (seed),Chemistry,SSS 2,None,Various (seed),2019,SEED-134,10900,0.55,seed,sss,data/covers/book_134.png
+135,New School Physics for Senior Secondary Schools - SSS 2,Various (seed),Physics,SSS 2,None,Various (seed),2023,SEED-135,5900,0.55,seed,sss,data/covers/book_135.png
+136,Further Mathematics for Senior Secondary Schools - SSS 2,Various (seed),Further Mathematics,SSS 2,None,Various (seed),2017,SEED-136,12000,0.55,seed,sss,data/covers/book_136.png
+137,Comprehensive Economics for Senior Secondary Schools - SSS 2,Various (seed),Economics,SSS 2,None,Various (seed),2024,SEED-137,5300,0.55,seed,sss,data/covers/book_137.png
+138,Comprehensive Government for Senior Secondary Schools - SSS 2,Various (seed),Government,SSS 2,None,Various (seed),2017,SEED-138,5000,0.55,seed,sss,data/covers/book_138.png
+139,Literature in English for Senior Secondary Schools - SSS 2,Various (seed),Literature in English,SSS 2,None,Various (seed),2019,SEED-139,9800,0.55,seed,sss,data/covers/book_139.png
+140,Agricultural Science for Senior Secondary Schools - SSS 2,Various (seed),Agricultural Science,SSS 2,None,Various (seed),2022,SEED-140,6000,0.55,seed,sss,data/covers/book_140.png
+141,Certificate Physical and Human Geography - SSS 2,Various (seed),Geography,SSS 2,None,Various (seed),2023,SEED-141,8100,0.55,seed,sss,data/covers/book_141.png
+142,Simplified and Amplified Financial Accounting - SSS 2,Various (seed),Accounting,SSS 2,None,Various (seed),2022,SEED-142,6300,0.55,seed,sss,data/covers/book_142.png
+143,Civic Education for Senior Secondary Schools - SSS 2,Various (seed),Civic Education,SSS 2,None,Various (seed),2018,SEED-143,5300,0.55,seed,sss,data/covers/book_143.png
+144,Computer Studies for Senior Secondary Schools - SSS 2,Various (seed),Computer Studies,SSS 2,None,Various (seed),2016,SEED-144,7400,0.55,seed,sss,data/covers/book_144.png
+145,Christian and Islamic Religious Studies for SSS 2,Various (seed),CRS/IRS,SSS 2,None,Various (seed),2020,SEED-145,7400,0.55,seed,sss,data/covers/book_145.png
+146,Yoruba for Senior Secondary Schools - SSS 2,Various (seed),Yoruba,SSS 2,None,Various (seed),2023,SEED-146,10000,0.55,seed,sss,data/covers/book_146.png
+147,Hausa for Senior Secondary Schools - SSS 2,Various (seed),Hausa,SSS 2,None,Various (seed),2022,SEED-147,6800,0.55,seed,sss,data/covers/book_147.png
+148,Igbo for Senior Secondary Schools - SSS 2,Various (seed),Igbo,SSS 2,None,Various (seed),2024,SEED-148,9400,0.55,seed,sss,data/covers/book_148.png
+149,New General Mathematics for SSS 3,Various (seed),Mathematics,SSS 3,None,Various (seed),2023,SEED-149,9200,0.55,seed,sss,data/covers/book_149.png
+150,Comprehensive English Language for Schools and Colleges - SSS 3,Various (seed),English Language,SSS 3,None,Various (seed),2019,SEED-150,5900,0.55,seed,sss,data/covers/book_150.png
+151,Modern Biology for Senior Secondary Schools - SSS 3,Various (seed),Biology,SSS 3,None,Various (seed),2019,SEED-151,8700,0.55,seed,sss,data/covers/book_151.png
+152,New School Chemistry for Senior Secondary Schools - SSS 3,Various (seed),Chemistry,SSS 3,None,Various (seed),2024,SEED-152,5700,0.55,seed,sss,data/covers/book_152.png
+153,New School Physics for Senior Secondary Schools - SSS 3,Various (seed),Physics,SSS 3,None,Various (seed),2021,SEED-153,5700,0.55,seed,sss,data/covers/book_153.png
+154,Further Mathematics for Senior Secondary Schools - SSS 3,Various (seed),Further Mathematics,SSS 3,None,Various (seed),2016,SEED-154,5700,0.55,seed,sss,data/covers/book_154.png
+155,Comprehensive Economics for Senior Secondary Schools - SSS 3,Various (seed),Economics,SSS 3,None,Various (seed),2023,SEED-155,8700,0.55,seed,sss,data/covers/book_155.png
+156,Comprehensive Government for Senior Secondary Schools - SSS 3,Various (seed),Government,SSS 3,None,Various (seed),2024,SEED-156,8200,0.55,seed,sss,data/covers/book_156.png
+157,Literature in English for Senior Secondary Schools - SSS 3,Various (seed),Literature in English,SSS 3,None,Various (seed),2016,SEED-157,6000,0.55,seed,sss,data/covers/book_157.png
+158,Agricultural Science for Senior Secondary Schools - SSS 3,Various (seed),Agricultural Science,SSS 3,None,Various (seed),2017,SEED-158,8200,0.55,seed,sss,data/covers/book_158.png
+159,Certificate Physical and Human Geography - SSS 3,Various (seed),Geography,SSS 3,None,Various (seed),2017,SEED-159,6100,0.55,seed,sss,data/covers/book_159.png
+160,Simplified and Amplified Financial Accounting - SSS 3,Various (seed),Accounting,SSS 3,None,Various (seed),2017,SEED-160,8800,0.55,seed,sss,data/covers/book_160.png
+161,Civic Education for Senior Secondary Schools - SSS 3,Various (seed),Civic Education,SSS 3,None,Various (seed),2019,SEED-161,9300,0.55,seed,sss,data/covers/book_161.png
+162,Computer Studies for Senior Secondary Schools - SSS 3,Various (seed),Computer Studies,SSS 3,None,Various (seed),2017,SEED-162,7500,0.55,seed,sss,data/covers/book_162.png
+163,Christian and Islamic Religious Studies for SSS 3,Various (seed),CRS/IRS,SSS 3,None,Various (seed),2019,SEED-163,8600,0.55,seed,sss,data/covers/book_163.png
+164,Yoruba for Senior Secondary Schools - SSS 3,Various (seed),Yoruba,SSS 3,None,Various (seed),2016,SEED-164,8700,0.55,seed,sss,data/covers/book_164.png
+165,Hausa for Senior Secondary Schools - SSS 3,Various (seed),Hausa,SSS 3,None,Various (seed),2017,SEED-165,8900,0.55,seed,sss,data/covers/book_165.png
+166,WAEC Past Questions and Answers - Use of English,Various (seed),English Language,SSS 3,WAEC,Various (seed),2024,SEED-166,5800,0.55,seed,exam,data/covers/book_166.png
+167,WAEC Past Questions and Answers - Biology,Various (seed),Biology,SSS 3,WAEC,Various (seed),2020,SEED-167,5500,0.55,seed,exam,data/covers/book_167.png
+168,WAEC Past Questions and Answers - Chemistry,Various (seed),Chemistry,SSS 3,WAEC,Various (seed),2021,SEED-168,5100,0.55,seed,exam,data/covers/book_168.png
+169,WAEC Past Questions and Answers - Physics,Various (seed),Physics,SSS 3,WAEC,Various (seed),2020,SEED-169,5200,0.55,seed,exam,data/covers/book_169.png
+170,WAEC Past Questions and Answers - Economics,Various (seed),Economics,SSS 3,WAEC,Various (seed),2018,SEED-170,5700,0.55,seed,exam,data/covers/book_170.png
+171,WAEC Past Questions and Answers - Government,Various (seed),Government,SSS 3,WAEC,Various (seed),2020,SEED-171,6600,0.55,seed,exam,data/covers/book_171.png
+172,WAEC Past Questions and Answers - Literature in English,Various (seed),Literature in English,SSS 3,WAEC,Various (seed),2021,SEED-172,5900,0.55,seed,exam,data/covers/book_172.png
+173,WAEC Past Questions and Answers - Geography,Various (seed),Geography,SSS 3,WAEC,Various (seed),2017,SEED-173,6900,0.55,seed,exam,data/covers/book_173.png
+174,WAEC Past Questions and Answers - Further Mathematics,Various (seed),Further Mathematics,SSS 3,WAEC,Various (seed),2023,SEED-174,4500,0.55,seed,exam,data/covers/book_174.png
+175,WAEC Past Questions and Answers - Agricultural Science,Various (seed),Agricultural Science,SSS 3,WAEC,Various (seed),2017,SEED-175,6400,0.55,seed,exam,data/covers/book_175.png
+176,WAEC Past Questions and Answers - Accounting,Various (seed),Accounting,SSS 3,WAEC,Various (seed),2024,SEED-176,4700,0.55,seed,exam,data/covers/book_176.png
+177,WAEC Past Questions and Answers - CRS/IRS,Various (seed),CRS/IRS,SSS 3,WAEC,Various (seed),2024,SEED-177,5100,0.55,seed,exam,data/covers/book_177.png
+178,JAMB Past Questions and Answers - Mathematics,Various (seed),Mathematics,SSS 3,JAMB,Various (seed),2018,SEED-178,5300,0.55,seed,exam,data/covers/book_178.png
+179,JAMB Past Questions and Answers - Biology,Various (seed),Biology,SSS 3,JAMB,Various (seed),2017,SEED-179,5600,0.55,seed,exam,data/covers/book_179.png
+180,JAMB Past Questions and Answers - Chemistry,Various (seed),Chemistry,SSS 3,JAMB,Various (seed),2021,SEED-180,5200,0.55,seed,exam,data/covers/book_180.png
+181,JAMB Past Questions and Answers - Physics,Various (seed),Physics,SSS 3,JAMB,Various (seed),2018,SEED-181,5400,0.55,seed,exam,data/covers/book_181.png
+182,JAMB Past Questions and Answers - Economics,Various (seed),Economics,SSS 3,JAMB,Various (seed),2024,SEED-182,5900,0.55,seed,exam,data/covers/book_182.png
+183,JAMB Past Questions and Answers - Government,Various (seed),Government,SSS 3,JAMB,Various (seed),2020,SEED-183,6700,0.55,seed,exam,data/covers/book_183.png
+184,JAMB Past Questions and Answers - Literature in English,Various (seed),Literature in English,SSS 3,JAMB,Various (seed),2024,SEED-184,6400,0.55,seed,exam,data/covers/book_184.png
+185,JAMB Past Questions and Answers - Geography,Various (seed),Geography,SSS 3,JAMB,Various (seed),2024,SEED-185,4500,0.55,seed,exam,data/covers/book_185.png
+186,JAMB Past Questions and Answers - Further Mathematics,Various (seed),Further Mathematics,SSS 3,JAMB,Various (seed),2017,SEED-186,5400,0.55,seed,exam,data/covers/book_186.png
+187,JAMB Past Questions and Answers - Agricultural Science,Various (seed),Agricultural Science,SSS 3,JAMB,Various (seed),2020,SEED-187,4900,0.55,seed,exam,data/covers/book_187.png
+188,JAMB Past Questions and Answers - Accounting,Various (seed),Accounting,SSS 3,JAMB,Various (seed),2017,SEED-188,4800,0.55,seed,exam,data/covers/book_188.png
+189,JAMB Past Questions and Answers - CRS/IRS,Various (seed),CRS/IRS,SSS 3,JAMB,Various (seed),2024,SEED-189,6800,0.55,seed,exam,data/covers/book_189.png
+190,Exam Focus Use of English for WASSCE and UTME,Various (seed),English Language,SSS 3,WAEC,Various (seed),2020,SEED-190,4900,0.55,seed,exam,data/covers/book_190.png
+191,Exam Focus Mathematics for WASSCE and UTME,Various (seed),Mathematics,SSS 3,WAEC,Various (seed),2019,SEED-191,5400,0.55,seed,exam,data/covers/book_191.png
+192,Exam Focus Biology for WASSCE and UTME,Various (seed),Biology,SSS 3,WAEC,Various (seed),2021,SEED-192,6700,0.55,seed,exam,data/covers/book_192.png
+193,Exam Focus Chemistry for WASSCE and UTME,Various (seed),Chemistry,SSS 3,WAEC,Various (seed),2020,SEED-193,5100,0.55,seed,exam,data/covers/book_193.png
+194,Exam Focus Physics for WASSCE and UTME,Various (seed),Physics,SSS 3,WAEC,Various (seed),2023,SEED-194,6100,0.55,seed,exam,data/covers/book_194.png
+195,Exam Focus Economics for WASSCE and UTME,Various (seed),Economics,SSS 3,WAEC,Various (seed),2016,SEED-195,5300,0.55,seed,exam,data/covers/book_195.png
+196,Exam Focus Government for WASSCE and UTME,Various (seed),Government,SSS 3,WAEC,Various (seed),2022,SEED-196,4700,0.55,seed,exam,data/covers/book_196.png
+197,Exam Focus Literature in English for WASSCE and UTME,Various (seed),Literature in English,SSS 3,WAEC,Various (seed),2016,SEED-197,5300,0.55,seed,exam,data/covers/book_197.png
+198,Exam Focus Geography for WASSCE and UTME,Various (seed),Geography,SSS 3,WAEC,Various (seed),2021,SEED-198,4500,0.55,seed,exam,data/covers/book_198.png
+199,Exam Focus Further Mathematics for WASSCE and UTME,Various (seed),Further Mathematics,SSS 3,WAEC,Various (seed),2018,SEED-199,6900,0.55,seed,exam,data/covers/book_199.png
+200,Exam Focus Agricultural Science for WASSCE and UTME,Various (seed),Agricultural Science,SSS 3,WAEC,Various (seed),2020,SEED-200,6500,0.55,seed,exam,data/covers/book_200.png

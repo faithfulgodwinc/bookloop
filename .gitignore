@@ -1,0 +1,8 @@
+data/bookloop.db
+data/bookloop.db-*
+data/uploads/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.pytest_cache/

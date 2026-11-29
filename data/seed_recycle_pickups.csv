@@ -1,0 +1,19 @@
+pickup_id,cluster_id,recycler_id,school_id,status,scheduled_days_ago,est_kg,actual_kg,quote_ngn,paid_ngn,payment_reference,is_seed_history,days_ago
+1,Lagos-Mainland,1,1,weighed,30,20.25,19.75,1620,,,1,44
+2,Lagos-Mainland,1,1,paid,90,20.25,19.95,1620,1596,BL-SIM-RCY-SEED-002,1,104
+3,Lagos-Island,2,3,paid,33,20.25,19.45,1519,1459,BL-SIM-RCY-SEED-003,1,47
+4,Lagos-Island,2,3,paid,93,20.25,19.75,1519,1481,BL-SIM-RCY-SEED-004,1,107
+5,Kano-City,3,4,paid,36,20.25,19.95,1418,1397,BL-SIM-RCY-SEED-005,1,50
+6,Kano-City,3,4,paid,96,20.25,20.55,1418,1439,BL-SIM-RCY-SEED-006,1,110
+7,Port Harcourt,4,6,weighed,39,20.25,21.05,1721,,,1,53
+8,Port Harcourt,4,6,paid,99,20.25,19.75,1721,1679,BL-SIM-RCY-SEED-008,1,113
+9,Abuja,5,7,paid,42,20.25,19.45,1924,1848,BL-SIM-RCY-SEED-009,1,56
+10,Abuja,5,7,paid,102,20.25,20.75,1924,1971,BL-SIM-RCY-SEED-010,1,116
+11,Owerri,6,8,paid,45,20.25,19.95,1823,1796,BL-SIM-RCY-SEED-011,1,59
+12,Owerri,6,8,paid,105,20.25,22.65,1823,2038,BL-SIM-RCY-SEED-012,1,119
+13,Lagos-Mainland,1,1,pooled,,19.8,,,,,0,10
+14,Lagos-Island,2,3,pooled,,4.5,,,,,0,10
+15,Kano-City,3,4,pooled,,3.6,,,,,0,10
+16,Port Harcourt,4,6,pooled,,2.25,,,,,0,10
+17,Abuja,5,7,pooled,,2.25,,,,,0,10
+18,Owerri,6,8,pooled,,1.35,,,,,0,10

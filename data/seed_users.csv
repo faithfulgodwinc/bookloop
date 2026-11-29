@@ -1,0 +1,31 @@
+user_id,full_name,role,phone,email,password_hash,school_id,class_level,state,home_lga,gender,status,is_demo,created_days_ago
+1,Adaeze Okonkwo,student,,adaeze@demo.bookloop,pbkdf2_sha256$120000$seed0001$2d1e0056a1cc80c9fbacde9c21a4b5a134d46513a2dd07fcbd47c71bf2c8279d,2,SSS 2,Lagos,Ikeja,female,badge_verified,1,199
+2,Tunde Adeyemi,student,,tunde@demo.bookloop,pbkdf2_sha256$120000$seed0002$27d7b8e21bf0a2f1839a911cd720c7794551e6cce8042b1ee345471c0f6574da,1,SSS 3,Lagos,Ikeja,male,badge_verified,1,198
+3,Musa Ibrahim,student,,musa@demo.bookloop,pbkdf2_sha256$120000$seed0003$7e7f792e80f7ea1a63832a828e7377c3290d7fea45329f933192d1d07afaf228,4,JSS 3,Kano,Nassarawa,male,badge_verified,0,197
+4,Chiamaka Eze,student,,chiamaka@demo.bookloop,pbkdf2_sha256$120000$seed0004$7138fb99c65b221d63349949d41eaecb361c98e1c1b23c89a0db0dbeb2e4a7f4,8,Primary 6,Imo,Owerri Municipal,female,badge_verified,0,196
+5,Emeka Okafor,school_admin,,okafor@demo.bookloop,pbkdf2_sha256$120000$seed0005$ef80436d8611e9b8f01ad8987c2be6ab884ea527fe7e1f0f6dc268f638f4ffa5,1,,Lagos,Ikeja,male,badge_verified,1,195
+6,Bisi Lawal,recycler,,greenpaper@demo.bookloop,pbkdf2_sha256$120000$seed0006$b33deb025295ab772ed522a1b2e09f65aac267d0d6b07b9ad440ba3e3353bb78,,,Lagos,,female,badge_verified,1,194
+7,BookLoop Admin,platform_admin,,admin@demo.bookloop,pbkdf2_sha256$120000$seed0007$9e872aa6866745a7b8774ad310071219f2ad22ba2b15c9d5e23a31118e7a620b,,,Lagos,,prefer_not_to_say,badge_verified,1,193
+8,Demo Sponsor Foundation,sponsor,,sponsor@demo.bookloop,pbkdf2_sha256$120000$seed0008$0540864f20ea73de708da4a2684401f6732eb057fd9a5e732384907a07f997bb,,,Lagos,,prefer_not_to_say,badge_verified,1,192
+9,Kemi Balogun,student,,kemi@demo.bookloop,pbkdf2_sha256$120000$seed0009$0a9359e4e03672a8620928aab1ac2266f9db33b3b24529ec8f112ffa819801e1,1,SSS 1,Lagos,Ikeja,female,badge_pending,0,191
+10,Ifeanyi Obi,student,,ifeanyi@demo.bookloop,pbkdf2_sha256$120000$seed0010$b849d9f2e7148889fdfdba12dd1ef69493a806d9a404b04265ab2a330acacf84,1,JSS 2,Lagos,Ikeja,male,badge_pending,0,190
+11,Zainab Yusuf,student,,zainab@demo.bookloop,pbkdf2_sha256$120000$seed0011$d7d39a801fb421542e609be3756d96050d34658ec3ccbd43f2314cefc1d0db91,1,SSS 2,Lagos,Ikeja,female,badge_verified,0,189
+12,Funmi Ajayi,student,,funmi@demo.bookloop,pbkdf2_sha256$120000$seed0012$3df1e1b5e589a0e9e14f2392c1849ebc58b69860ddf3b613ba417ce902974cf6,2,SSS 1,Lagos,Ikeja,female,badge_verified,0,188
+13,Halima Sani,student,,halima@demo.bookloop,pbkdf2_sha256$120000$seed0013$6c662fbd912e7e510b05c427fbbde565da85db9ad34ec3f4c9a5f125dbc8f150,2,JSS 3,Lagos,Ikeja,female,badge_verified,0,187
+14,Ngozi Okeke,student,,ngozi@demo.bookloop,pbkdf2_sha256$120000$seed0014$5e5f5d021251f0c0575af4ab5f6944ba03ffae8996299966ad4b86e6d9342db4,2,SSS 3,Lagos,Ikeja,female,badge_verified,0,186
+15,Segun Bello,student,,segun@demo.bookloop,pbkdf2_sha256$120000$seed0015$1cb759df56949ecb6e222a77442ed6a4e546b4dd40d4fae756895b0341c78981,3,SSS 2,Lagos,Lagos Island,male,badge_verified,0,185
+16,Amaka Nwankwo,student,,amaka@demo.bookloop,pbkdf2_sha256$120000$seed0016$544f79d7e2c31fd5e48bc1de14ef9d2b59e9ac8eaa4707c95ae31481ece68852,3,SSS 3,Lagos,Lagos Island,female,badge_verified,0,184
+17,Yemi Oladipo,student,,yemi@demo.bookloop,pbkdf2_sha256$120000$seed0017$fe6b3fbf88a3e7cb1020c7a8a69b39480a3776fd70e86f79c11ba0d3843746d1,3,JSS 1,Lagos,Lagos Island,male,badge_verified,0,183
+18,Bola Adewale,student,,bola@demo.bookloop,pbkdf2_sha256$120000$seed0018$615f6a39b20b6b0f737bc4b4d0ef79f7e0d4bc3beaf65b639410722ee8f28e52,3,Primary 6,Lagos,Lagos Island,female,badge_pending,0,182
+19,Aisha Garba,student,,aisha@demo.bookloop,pbkdf2_sha256$120000$seed0019$c587f3a4efbf2fc49f0ebe3244c472eb284ab421278fad5caad96bc8787a5aea,4,SSS 2,Kano,Nassarawa,female,badge_verified,0,181
+20,Sani Abdullahi,student,,sani@demo.bookloop,pbkdf2_sha256$120000$seed0020$5de6c22a76f9bb91ad59ad02e6459cb31869d4240bb95cff8f481c0c611443bb,4,SSS 1,Kano,Nassarawa,male,badge_verified,0,180
+21,Fatima Lawan,student,,fatima@demo.bookloop,pbkdf2_sha256$120000$seed0021$d8dd6cb19b8b76ed9750b7578408409f211814265d331b502f15a1f8a22351e7,5,JSS 2,Kano,Fagge,female,badge_verified,0,179
+22,Tamuno Briggs,student,,tamuno@demo.bookloop,pbkdf2_sha256$120000$seed0022$e7522c2d814fce12c4bf8b69c54c31877f2352f9d5be9887fb56ab32304f1174,6,SSS 3,Rivers,Port Harcourt,male,badge_verified,0,178
+23,Blessing Amadi,student,,blessing@demo.bookloop,pbkdf2_sha256$120000$seed0023$97726186ee9024ae8f43636a057069cb26dfa6a2b7963a8141bd6482d3c53c20,6,SSS 2,Rivers,Port Harcourt,female,badge_verified,0,177
+24,David Okon,student,,david@demo.bookloop,pbkdf2_sha256$120000$seed0024$97178370dc23f4e1155a0c6b2e2b27c43913e7c5254e0dace55f851f7c0b2723,7,SSS 3,FCT,Abuja Municipal,male,badge_verified,0,176
+25,Hadiza Umar,student,,hadiza@demo.bookloop,pbkdf2_sha256$120000$seed0025$3124ec11bd6c67c22c9b8ea9491d57ca7c08c69a5315059042d6ca361bdcdea7,7,JSS 3,FCT,Abuja Municipal,female,badge_verified,0,175
+26,Chidi Nnadi,student,,chidi@demo.bookloop,pbkdf2_sha256$120000$seed0026$8f0ea82e3f4010d5246c73d7fa74ee4d23df4f08e89271a92f9368f67265730c,8,JSS 1,Imo,Owerri Municipal,male,badge_verified,0,174
+27,Garba Danjuma,school_admin,,garba.admin@demo.bookloop,pbkdf2_sha256$120000$seed0027$d73cef63cb60c64e46d8e486c92bba4ee9f088828d902e7f7894b6fcae43b5be,4,,Kano,Nassarawa,male,badge_verified,0,173
+28,Ebi Tonye,school_admin,,ebi.admin@demo.bookloop,pbkdf2_sha256$120000$seed0028$bb31af76465320fdbc4ce753d722e7d9b761554b5d9150c95ee279e930952a6d,6,,Rivers,Port Harcourt,female,badge_verified,0,172
+29,Ruth Adamu,school_admin,,ruth.admin@demo.bookloop,pbkdf2_sha256$120000$seed0029$b29dcc619afdf997ed8ba7013bc73afd6e7a8ad16358155bef73aafca151ea77,7,,FCT,Abuja Municipal,female,badge_verified,0,171
+30,Aminu Bello,recycler,,sahel@demo.bookloop,pbkdf2_sha256$120000$seed0030$3a820d65d14c29bf4035e0f9f8b37e559897a0972a95111e14f6b94e80c289c6,,,Kano,,male,badge_verified,0,170

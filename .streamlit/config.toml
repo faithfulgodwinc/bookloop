@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#166534"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0FDF4"
+textColor = "#1A1A1A"
+baseRadius = "8px"
+showSidebarBorder = true
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[server]
+maxUploadSize = 5
+runOnSave = false
+
+[browser]
+gatherUsageStats = false

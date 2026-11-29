@@ -1,0 +1,9 @@
+school_id,name,state,lga,cluster_id,pickup_point_label,pickup_hours,verified,admin_user_id,lat,lon
+1,"Demo Secondary School, Ikeja",Lagos,Ikeja,Lagos-Mainland,Library entrance,"Mon-Fri, 2-4 pm",1,5,6.6018,3.3515
+2,"Demo Girls' College, Agidingbi",Lagos,Ikeja,Lagos-Mainland,Main gate security post,"Mon-Fri, 2-4 pm",1,,6.6195,3.3655
+3,"Demo Grammar School, Lagos Island",Lagos,Lagos Island,Lagos-Island,Staff room reception,"Mon-Fri, 2-4 pm",1,,6.4541,3.3947
+4,"Demo Secondary School, Nassarawa",Kano,Nassarawa,Kano-City,Library entrance,"Mon-Fri, 2-4 pm",1,27,12.0,8.55
+5,"Demo Model School, Fagge",Kano,Fagge,Kano-City,Bursar's office,"Mon-Fri, 2-4 pm",1,,12.005,8.518
+6,"Demo Comprehensive School, Port Harcourt",Rivers,Port Harcourt,Port Harcourt,Library entrance,"Mon-Fri, 2-4 pm",1,28,4.8156,7.0498
+7,"Demo Secondary School, Garki",FCT,Abuja Municipal,Abuja,Main gate,"Mon-Fri, 2-4 pm",1,29,9.0333,7.4833
+8,"Demo Primary and Secondary School, Owerri",Imo,Owerri Municipal,Owerri,Library entrance,"Mon-Fri, 2-4 pm",1,,5.4836,7.0333

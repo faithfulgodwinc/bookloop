@@ -1,0 +1,35 @@
+{
+  "ML-01 demand": {
+    "algorithm": "RandomForestClassifier(200, max_depth=8)",
+    "rows": 432,
+    "test_accuracy": 0.954,
+    "macro_f1": 0.954,
+    "dummy_accuracy": 0.356
+  },
+  "ML-02 price": {
+    "algorithm": "RandomForestRegressor",
+    "rows": 1200,
+    "MAE_NGN": 35.9,
+    "RMSE_NGN": 51.4,
+    "R2": 0.994,
+    "ridge_baseline": {
+      "MAE_NGN": 236.7,
+      "RMSE_NGN": 298.1,
+      "R2": 0.787
+    },
+    "rf": {
+      "MAE_NGN": 35.9,
+      "RMSE_NGN": 51.4,
+      "R2": 0.994
+    },
+    "floor_MAE_NGN": 813.2,
+    "resid_std_NGN": 51.3
+  },
+  "ML-03 triage": {
+    "algorithm": "RandomForestClassifier(200)",
+    "rows": 1000,
+    "test_accuracy": 1.0
+  },
+  "random_seed": 42,
+  "sklearn": "1.9.1"
+}

@@ -1,0 +1,227 @@
+listing_id,book_id,seller_id,school_id,pickup_school_id,photo_paths,q_cover,q_spine,q_missing_pages,q_writing,q_water,q_readable,health_score,triage,predicted_price_ngn,price_reasons,asking_price_ngn,status,girls_first_hours_left,created_days_ago,created_hour
+101,1,2,1,1,"[""data/covers/book_001.png""]",15,15,20,10,20,15,95,Resell,3400,"[""Very good condition (score 95)"", ""High demand for SSS Mathematics in Lagos"", ""2017 edition - newer editions exist""]",3400,live,24,1,8
+1,165,16,3,3,"[""data/covers/book_165.png""]",0,7,20,10,8,15,60,Repair/Donate,1400,"[""Fair condition - needs repair (score 60)"", ""Steady demand for SSS Hausa in Lagos"", ""2017 edition - newer editions exist""]",1400,live,,7,1
+2,30,22,6,6,"[""data/covers/book_030.png""]",7,15,20,15,20,0,77,Resell,1200,"[""Good condition (score 77)"", ""Steady demand for Primary Social Studies in Rivers"", ""2017 edition - newer editions exist""]",1200,live,,29,2
+3,8,1,2,2,"[""data/covers/book_008.png""]",15,7,10,10,20,8,70,Resell,1700,"[""Good condition (score 70)"", ""High demand for JSS English Language in Lagos"", ""Edition is recent - within 3 years""]",1700,live,24,1,2
+4,191,13,2,2,"[""data/covers/book_191.png""]",15,15,20,4,20,0,74,Resell,1750,"[""Good condition (score 74)"", ""High demand for SSS Mathematics in Lagos"", ""2019 edition - newer editions exist""]",1750,live,24,1,6
+5,72,16,3,3,"[""data/covers/book_072.png""]",15,0,0,15,0,15,45,Repair/Donate,1100,"[""Fair condition - needs repair (score 45)"", ""High demand for JSS Mathematics in Lagos"", ""Edition is recent - within 3 years""]",1100,live,,27,10
+6,64,15,3,3,"[""data/covers/book_064.png""]",7,7,20,4,0,8,46,Repair/Donate,400,"[""Fair condition - needs repair (score 46)"", ""Steady demand for Primary Igbo in Lagos"", ""2017 edition - newer editions exist""]",400,live,,16,4
+7,59,17,3,3,"[""data/covers/book_059.png""]",0,7,10,10,20,15,62,Repair/Donate,600,"[""Fair condition - needs repair (score 62)"", ""Steady demand for Primary Agricultural Science in Lagos"", ""2022 edition - a newer edition may exist""]",600,live,,30,9
+8,37,4,8,8,"[""data/covers/book_037.png""]",7,15,20,10,8,15,75,Resell,1000,"[""Good condition (score 75)"", ""Steady demand for Primary Civic Education in Imo"", ""2022 edition - a newer edition may exist""]",1000,live,,29,8
+9,190,26,8,8,"[""data/covers/book_190.png""]",0,15,20,10,20,15,80,Resell,2000,"[""Good condition (score 80)"", ""Steady demand for SSS English Language in Imo"", ""2020 edition - a newer edition may exist""]",2000,live,,36,2
+10,28,16,3,3,"[""data/covers/book_028.png""]",0,0,20,15,20,15,70,Resell,1050,"[""Good condition (score 70)"", ""High demand for Primary English Language in Lagos"", ""Edition is recent - within 3 years""]",1050,live,24,1,0
+11,175,12,2,2,"[""data/covers/book_175.png""]",15,7,10,10,20,15,77,Resell,2050,"[""Good condition (score 77)"", ""High demand for SSS Agricultural Science in Lagos"", ""2017 edition - newer editions exist""]",2050,live,24,1,10
+12,141,12,2,2,"[""data/covers/book_141.png""]",7,15,10,10,0,0,42,Repair/Donate,1600,"[""Fair condition - needs repair (score 42)"", ""Steady demand for SSS Geography in Lagos"", ""Edition is recent - within 3 years""]",1600,live,,26,10
+13,24,25,7,7,"[""data/covers/book_024.png""]",7,15,20,10,20,0,72,Resell,900,"[""Good condition (score 72)"", ""Steady demand for Primary Basic Technology in FCT"", ""2017 edition - newer editions exist""]",900,live,,17,0
+14,153,13,2,2,"[""data/covers/book_153.png""]",15,7,0,15,8,15,60,Repair/Donate,1050,"[""Fair condition - needs repair (score 60)"", ""High demand for SSS Physics in Lagos"", ""2021 edition - a newer edition may exist""]",1050,live,,28,0
+15,110,15,3,3,"[""data/covers/book_110.png""]",15,0,10,15,20,15,75,Resell,1100,"[""Good condition (score 75)"", ""Steady demand for JSS Business Studies in Lagos"", ""2017 edition - newer editions exist""]",1100,live,,2,0
+16,10,14,2,2,"[""data/covers/book_010.png""]",15,0,20,15,8,15,73,Resell,1150,"[""Good condition (score 73)"", ""High demand for Primary Basic Science in Lagos"", ""2022 edition - a newer edition may exist""]",1150,live,24,1,10
+17,9,15,3,3,"[""data/covers/book_009.png""]",7,0,10,15,0,8,40,Repair/Donate,700,"[""Fair condition - needs repair (score 40)"", ""High demand for JSS Mathematics in Lagos"", ""2017 edition - newer editions exist""]",700,live,,29,4
+18,25,21,5,5,"[""data/covers/book_025.png""]",7,0,20,15,20,15,77,Resell,1200,"[""Good condition (score 77)"", ""Steady demand for Primary Mathematics in Kano"", ""2017 edition - newer editions exist""]",1200,live,,25,11
+19,57,11,1,1,"[""data/covers/book_057.png""]",15,7,20,15,8,8,73,Resell,950,"[""Good condition (score 73)"", ""Steady demand for Primary Social Studies in Lagos"", ""2019 edition - newer editions exist""]",950,live,,21,3
+20,61,12,2,2,"[""data/covers/book_061.png""]",15,15,0,15,20,15,80,Resell,1300,"[""Good condition (score 80)"", ""Steady demand for Primary CRS/IRS in Lagos"", ""2019 edition - newer editions exist""]",1300,live,,31,10
+21,131,11,1,1,"[""data/covers/book_131.png""]",15,15,20,4,8,8,70,Resell,3350,"[""Good condition (score 70)"", ""High demand for SSS Mathematics in Lagos"", ""Edition is recent - within 3 years""]",3350,live,24,1,12
+22,156,14,2,2,"[""data/covers/book_156.png""]",7,15,20,10,20,8,80,Resell,3700,"[""Good condition (score 80)"", ""Steady demand for SSS Government in Lagos"", ""Edition is recent - within 3 years""]",3700,live,,12,4
+23,198,15,3,3,"[""data/covers/book_198.png""]",15,15,10,10,20,15,85,Resell,1800,"[""Good condition (score 85)"", ""High demand for SSS Geography in Lagos"", ""2021 edition - a newer edition may exist""]",1800,live,24,1,7
+24,145,17,3,3,"[""data/covers/book_145.png""]",15,15,0,15,20,15,80,Resell,3000,"[""Good condition (score 80)"", ""Steady demand for SSS CRS/IRS in Lagos"", ""2020 edition - a newer edition may exist""]",3000,live,,27,7
+25,52,24,7,7,"[""data/covers/book_052.png""]",0,7,20,15,20,8,70,Resell,850,"[""Good condition (score 70)"", ""Steady demand for Primary Social Studies in FCT"", ""2019 edition - newer editions exist""]",850,live,,8,10
+26,168,24,7,7,"[""data/covers/book_168.png""]",7,7,20,10,0,15,59,Repair/Donate,900,"[""Fair condition - needs repair (score 59)"", ""Steady demand for SSS Chemistry in FCT"", ""2021 edition - a newer edition may exist""]",900,live,,25,3
+27,189,25,7,7,"[""data/covers/book_189.png""]",7,15,10,15,20,15,82,Resell,3050,"[""Good condition (score 82)"", ""Steady demand for SSS CRS/IRS in FCT"", ""Edition is recent - within 3 years""]",3050,live,,26,12
+28,109,9,1,1,"[""data/covers/book_109.png""]",7,15,10,4,20,8,64,Repair/Donate,650,"[""Fair condition - needs repair (score 64)"", ""Steady demand for JSS Agricultural Science in Lagos"", ""2019 edition - newer editions exist""]",650,live,,24,10
+29,58,21,5,5,"[""data/covers/book_058.png""]",15,7,20,4,0,8,54,Repair/Donate,850,"[""Fair condition - needs repair (score 54)"", ""Steady demand for Primary Civic Education in Kano"", ""Edition is recent - within 3 years""]",850,live,,40,3
+30,116,24,7,7,"[""data/covers/book_116.png""]",15,15,10,10,20,15,85,Resell,4050,"[""Good condition (score 85)"", ""Steady demand for SSS Chemistry in FCT"", ""2019 edition - newer editions exist""]",4050,live,,16,8
+31,152,14,2,2,"[""data/covers/book_152.png""]",15,7,0,10,8,15,55,Repair/Donate,1150,"[""Fair condition - needs repair (score 55)"", ""High demand for SSS Chemistry in Lagos"", ""Edition is recent - within 3 years""]",1150,live,,24,3
+32,73,11,1,1,"[""data/covers/book_073.png""]",0,15,20,4,20,0,59,Repair/Donate,1050,"[""Fair condition - needs repair (score 59)"", ""High demand for JSS Basic Science in Lagos"", ""2020 edition - a newer edition may exist""]",1050,live,,14,3
+33,3,10,1,1,"[""data/covers/book_003.png""]",7,15,20,4,20,15,81,Resell,3450,"[""Good condition (score 81)"", ""High demand for SSS Biology in Lagos"", ""2020 edition - a newer edition may exist""]",3450,live,24,1,5
+34,42,20,4,4,"[""data/covers/book_042.png""]",7,0,20,15,20,8,70,Resell,1050,"[""Good condition (score 70)"", ""Steady demand for Primary Hausa in Kano"", ""2017 edition - newer editions exist""]",1050,live,,40,10
+35,186,18,3,3,"[""data/covers/book_186.png""]",15,15,20,15,8,15,88,Resell,1950,"[""Good condition (score 88)"", ""High demand for SSS Further Mathematics in Lagos"", ""2017 edition - newer editions exist""]",1950,live,24,1,12
+36,89,2,1,1,"[""data/covers/book_089.png""]",7,7,10,15,20,15,74,Resell,1350,"[""Good condition (score 74)"", ""High demand for JSS Basic Science in Lagos"", ""2021 edition - a newer edition may exist""]",1350,live,24,1,10
+37,169,10,1,1,"[""data/covers/book_169.png""]",15,15,20,15,0,15,80,Resell,2100,"[""Good condition (score 80)"", ""High demand for SSS Physics in Lagos"", ""2020 edition - a newer edition may exist""]",2100,live,24,1,4
+38,41,13,2,2,"[""data/covers/book_041.png""]",15,15,10,15,20,8,83,Resell,1300,"[""Good condition (score 83)"", ""Steady demand for Primary Yoruba in Lagos"", ""2019 edition - newer editions exist""]",1300,live,,19,5
+39,182,14,2,2,"[""data/covers/book_182.png""]",0,7,20,10,20,15,72,Resell,2350,"[""Good condition (score 72)"", ""High demand for SSS Economics in Lagos"", ""Edition is recent - within 3 years""]",2350,live,24,1,9
+40,88,9,1,1,"[""data/covers/book_088.png""]",15,15,20,15,8,15,88,Resell,1800,"[""Good condition (score 88)"", ""High demand for JSS Mathematics in Lagos"", ""2016 edition - newer editions exist""]",1800,live,24,1,9
+41,197,17,3,3,"[""data/covers/book_197.png""]",15,15,20,15,20,8,93,Resell,2100,"[""Very good condition (score 93)"", ""High demand for SSS Literature in English in Lagos"", ""2016 edition - newer editions exist""]",2100,live,24,1,8
+42,183,25,7,7,"[""data/covers/book_183.png""]",7,0,20,10,20,15,72,Resell,2400,"[""Good condition (score 72)"", ""Steady demand for SSS Government in FCT"", ""2020 edition - a newer edition may exist""]",2400,live,,29,5
+43,99,23,6,6,"[""data/covers/book_099.png""]",15,7,0,10,20,8,60,Repair/Donate,950,"[""Fair condition - needs repair (score 60)"", ""Steady demand for JSS Igbo in Rivers"", ""2022 edition - a newer edition may exist""]",950,live,,6,5
+44,26,12,2,2,"[""data/covers/book_026.png""]",15,7,20,10,20,0,72,Resell,1300,"[""Good condition (score 72)"", ""High demand for Primary English Language in Lagos"", ""2021 edition - a newer edition may exist""]",1300,live,24,1,12
+45,93,12,2,2,"[""data/covers/book_093.png""]",15,15,20,4,8,15,77,Resell,1500,"[""Good condition (score 77)"", ""Steady demand for JSS Agricultural Science in Lagos"", ""Edition is recent - within 3 years""]",1500,live,,19,3
+46,90,11,1,1,"[""data/covers/book_090.png""]",7,15,20,15,20,0,77,Resell,2150,"[""Good condition (score 77)"", ""Steady demand for JSS Basic Technology in Lagos"", ""2020 edition - a newer edition may exist""]",2150,live,,24,5
+47,69,16,3,3,"[""data/covers/book_069.png""]",15,0,20,4,8,8,55,Repair/Donate,750,"[""Fair condition - needs repair (score 55)"", ""High demand for Primary Basic Science in Lagos"", ""2020 edition - a newer edition may exist""]",750,live,,24,7
+48,13,26,8,8,"[""data/covers/book_013.png""]",15,0,10,10,8,0,43,Repair/Donate,450,"[""Fair condition - needs repair (score 43)"", ""Steady demand for Primary English Language in Imo"", ""2019 edition - newer editions exist""]",450,live,,18,3
+49,119,3,4,4,"[""data/covers/book_119.png""]",0,15,20,15,20,15,85,Resell,4500,"[""Good condition (score 85)"", ""Steady demand for SSS Economics in Kano"", ""Edition is recent - within 3 years""]",4500,live,,32,0
+50,139,16,3,3,"[""data/covers/book_139.png""]",15,15,10,4,20,15,79,Resell,3150,"[""Good condition (score 79)"", ""Steady demand for SSS Literature in English in Lagos"", ""2019 edition - newer editions exist""]",3150,live,,34,2
+51,33,10,1,1,"[""data/covers/book_033.png""]",0,15,20,15,20,0,70,Resell,1400,"[""Good condition (score 70)"", ""High demand for Primary English Language in Lagos"", ""2019 edition - newer editions exist""]",1400,live,,37,4
+52,98,26,8,8,"[""data/covers/book_098.png""]",15,7,10,15,20,15,82,Resell,1950,"[""Good condition (score 82)"", ""Steady demand for JSS Hausa in Imo"", ""Edition is recent - within 3 years""]",1950,live,,4,4
+53,22,26,8,8,"[""data/covers/book_022.png""]",7,0,20,15,20,8,70,Resell,1050,"[""Good condition (score 70)"", ""Steady demand for Primary Hausa in Imo"", ""2018 edition - newer editions exist""]",1050,live,,21,3
+54,143,13,2,2,"[""data/covers/book_143.png""]",15,7,10,10,8,0,50,Repair/Donate,850,"[""Fair condition - needs repair (score 50)"", ""Steady demand for SSS Civic Education in Lagos"", ""2018 edition - newer editions exist""]",850,live,,37,0
+55,77,12,2,2,"[""data/covers/book_077.png""]",0,15,20,4,20,8,67,Repair/Donate,800,"[""Fair condition - needs repair (score 67)"", ""Steady demand for JSS Agricultural Science in Lagos"", ""2016 edition - newer editions exist""]",800,live,,20,2
+56,94,15,3,3,"[""data/covers/book_094.png""]",7,0,20,15,20,8,70,Resell,1500,"[""Good condition (score 70)"", ""Steady demand for JSS Business Studies in Lagos"", ""Edition is recent - within 3 years""]",1500,live,,10,7
+57,51,26,8,8,"[""data/covers/book_051.png""]",0,15,20,10,20,8,73,Resell,1350,"[""Good condition (score 73)"", ""Steady demand for Primary Civic Education in Imo"", ""2020 edition - a newer edition may exist""]",1350,live,,27,2
+58,19,23,6,6,"[""data/covers/book_019.png""]",15,15,10,10,20,8,78,Resell,1400,"[""Good condition (score 78)"", ""Steady demand for Primary Computer Studies in Rivers"", ""2020 edition - a newer edition may exist""]",1400,live,,13,11
+59,187,3,4,4,"[""data/covers/book_187.png""]",0,7,0,15,20,15,57,Repair/Donate,900,"[""Fair condition - needs repair (score 57)"", ""Steady demand for SSS Agricultural Science in Kano"", ""2020 edition - a newer edition may exist""]",900,live,,5,1
+60,60,14,2,2,"[""data/covers/book_060.png""]",7,15,20,15,0,15,72,Resell,1550,"[""Good condition (score 72)"", ""Steady demand for Primary Computer Studies in Lagos"", ""2022 edition - a newer edition may exist""]",1550,live,,31,3
+61,76,20,4,4,"[""data/covers/book_076.png""]",7,15,0,10,8,8,48,Repair/Donate,750,"[""Fair condition - needs repair (score 48)"", ""Steady demand for JSS Civic Education in Kano"", ""2018 edition - newer editions exist""]",750,live,,30,8
+62,148,21,5,5,"[""data/covers/book_148.png""]",7,7,20,15,8,15,72,Resell,3750,"[""Good condition (score 72)"", ""Steady demand for SSS Igbo in Kano"", ""Edition is recent - within 3 years""]",3750,live,,25,9
+63,181,24,7,7,"[""data/covers/book_181.png""]",15,15,0,15,20,8,73,Resell,1750,"[""Good condition (score 73)"", ""Steady demand for SSS Physics in FCT"", ""2018 edition - newer editions exist""]",1750,live,,9,10
+64,27,18,3,3,"[""data/covers/book_027.png""]",0,7,20,15,0,0,42,Repair/Donate,800,"[""Fair condition - needs repair (score 42)"", ""High demand for Primary Mathematics in Lagos"", ""2020 edition - a newer edition may exist""]",800,live,,27,0
+65,158,18,3,3,"[""data/covers/book_158.png""]",15,15,10,15,20,8,83,Resell,2950,"[""Good condition (score 83)"", ""Steady demand for SSS Agricultural Science in Lagos"", ""2017 edition - newer editions exist""]",2950,live,,39,12
+66,164,26,8,8,"[""data/covers/book_164.png""]",7,7,20,15,20,8,77,Resell,2800,"[""Good condition (score 77)"", ""Steady demand for SSS Yoruba in Imo"", ""2016 edition - newer editions exist""]",2800,live,,18,6
+67,118,9,1,1,"[""data/covers/book_118.png""]",7,7,20,4,0,8,46,Repair/Donate,1750,"[""Fair condition - needs repair (score 46)"", ""High demand for SSS Further Mathematics in Lagos"", ""2019 edition - newer editions exist""]",1750,live,,39,9
+68,95,9,1,1,"[""data/covers/book_095.png""]",7,15,20,4,20,15,81,Resell,2100,"[""Good condition (score 81)"", ""Steady demand for JSS Computer Studies in Lagos"", ""2018 edition - newer editions exist""]",2100,live,,19,0
+69,43,15,3,3,"[""data/covers/book_043.png""]",15,7,20,15,20,0,77,Resell,1400,"[""Good condition (score 77)"", ""Steady demand for Primary Igbo in Lagos"", ""2018 edition - newer editions exist""]",1400,live,,38,11
+70,96,18,3,3,"[""data/covers/book_096.png""]",15,0,20,15,20,0,70,Resell,1550,"[""Good condition (score 70)"", ""Steady demand for JSS CRS/IRS in Lagos"", ""Edition is recent - within 3 years""]",1550,live,,21,3
+71,92,23,6,6,"[""data/covers/book_092.png""]",15,15,20,10,8,15,83,Resell,1500,"[""Good condition (score 83)"", ""Steady demand for JSS Civic Education in Rivers"", ""2017 edition - newer editions exist""]",1500,live,,28,3
+72,55,19,4,4,"[""data/covers/book_055.png""]",0,7,20,10,20,0,57,Repair/Donate,750,"[""Fair condition - needs repair (score 57)"", ""Steady demand for Primary Mathematics in Kano"", ""Edition is recent - within 3 years""]",750,live,,24,4
+73,87,17,3,3,"[""data/covers/book_087.png""]",0,15,20,15,8,15,73,Resell,1250,"[""Good condition (score 73)"", ""Steady demand for JSS Civic Education in Lagos"", ""2021 edition - a newer edition may exist""]",1250,live,,9,9
+74,36,17,3,3,"[""data/covers/book_036.png""]",7,0,20,10,20,15,72,Resell,850,"[""Good condition (score 72)"", ""Steady demand for Primary Social Studies in Lagos"", ""2019 edition - newer editions exist""]",850,live,,25,1
+75,91,4,8,8,"[""data/covers/book_091.png""]",15,0,0,15,20,0,50,Repair/Donate,650,"[""Fair condition - needs repair (score 50)"", ""Steady demand for JSS Social Studies in Imo"", ""2016 edition - newer editions exist""]",650,live,,37,0
+76,121,19,4,4,"[""data/covers/book_121.png""]",15,7,10,15,20,8,75,Resell,1800,"[""Good condition (score 75)"", ""Steady demand for SSS Literature in English in Kano"", ""2017 edition - newer editions exist""]",1800,live,,39,1
+77,200,2,1,1,"[""data/covers/book_200.png""]",15,0,20,15,8,15,73,Resell,2350,"[""Good condition (score 73)"", ""High demand for SSS Agricultural Science in Lagos"", ""2020 edition - a newer edition may exist""]",2350,live,,3,0
+78,84,23,6,6,"[""data/covers/book_084.png""]",0,0,20,10,20,8,58,Repair/Donate,700,"[""Fair condition - needs repair (score 58)"", ""Steady demand for JSS Mathematics in Rivers"", ""2021 edition - a newer edition may exist""]",700,live,,6,8
+79,11,19,4,4,"[""data/covers/book_011.png""]",0,15,20,15,20,8,78,Resell,950,"[""Good condition (score 78)"", ""Steady demand for Primary Mathematics in Kano"", ""2016 edition - newer editions exist""]",950,live,,8,7
+80,79,3,4,4,"[""data/covers/book_079.png""]",0,0,20,15,20,15,70,Resell,1650,"[""Good condition (score 70)"", ""Steady demand for JSS Computer Studies in Kano"", ""2018 edition - newer editions exist""]",1650,live,,3,7
+81,83,10,1,1,"[""data/covers/book_083.png""]",7,15,10,15,8,0,55,Repair/Donate,850,"[""Fair condition - needs repair (score 55)"", ""Steady demand for JSS Igbo in Lagos"", ""2019 edition - newer editions exist""]",850,live,,21,4
+82,23,26,8,8,"[""data/covers/book_023.png""]",15,0,20,10,20,8,73,Resell,1100,"[""Good condition (score 73)"", ""Steady demand for Primary Igbo in Imo"", ""2021 edition - a newer edition may exist""]",1100,live,,19,12
+83,70,22,6,6,"[""data/covers/book_070.png""]",0,15,20,15,8,15,73,Resell,1350,"[""Good condition (score 73)"", ""Steady demand for Primary Social Studies in Rivers"", ""2016 edition - newer editions exist""]",1350,live,,15,8
+84,133,18,3,3,"[""data/covers/book_133.png""]",15,15,0,15,20,15,80,Resell,2950,"[""Good condition (score 80)"", ""High demand for SSS Biology in Lagos"", ""2020 edition - a newer edition may exist""]",2950,live,,11,7
+85,150,13,2,2,"[""data/covers/book_150.png""]",15,0,10,15,8,8,56,Repair/Donate,950,"[""Fair condition - needs repair (score 56)"", ""High demand for SSS English Language in Lagos"", ""2019 edition - newer editions exist""]",950,live,,30,4
+86,151,4,8,8,"[""data/covers/book_151.png""]",15,7,10,4,20,0,56,Repair/Donate,1400,"[""Fair condition - needs repair (score 56)"", ""Steady demand for SSS Biology in Imo"", ""2019 edition - newer editions exist""]",1400,live,,20,4
+87,138,19,4,4,"[""data/covers/book_138.png""]",0,7,20,15,8,15,65,Repair/Donate,800,"[""Fair condition - needs repair (score 65)"", ""Steady demand for SSS Government in Kano"", ""2017 edition - newer editions exist""]",800,live,,3,7
+88,50,16,3,3,"[""data/covers/book_050.png""]",0,7,20,10,20,15,72,Resell,950,"[""Good condition (score 72)"", ""Steady demand for Primary Social Studies in Lagos"", ""2021 edition - a newer edition may exist""]",950,live,,18,4
+89,127,10,1,1,"[""data/covers/book_127.png""]",15,7,10,15,8,15,70,Resell,1900,"[""Good condition (score 70)"", ""Steady demand for SSS CRS/IRS in Lagos"", ""2022 edition - a newer edition may exist""]",1900,live,,34,3
+90,120,25,7,7,"[""data/covers/book_120.png""]",0,15,20,15,20,0,70,Resell,2450,"[""Good condition (score 70)"", ""Steady demand for SSS Government in FCT"", ""2019 edition - newer editions exist""]",2450,live,,16,4
+91,155,18,3,3,"[""data/covers/book_155.png""]",0,7,20,10,20,15,72,Resell,3500,"[""Good condition (score 72)"", ""Steady demand for SSS Economics in Lagos"", ""Edition is recent - within 3 years""]",3500,live,,4,3
+92,135,3,4,4,"[""data/covers/book_135.png""]",0,15,20,10,20,15,80,Resell,2650,"[""Good condition (score 80)"", ""Steady demand for SSS Physics in Kano"", ""Edition is recent - within 3 years""]",2650,live,,19,0
+93,199,9,1,1,"[""data/covers/book_199.png""]",15,0,20,10,0,0,45,Repair/Donate,1100,"[""Fair condition - needs repair (score 45)"", ""High demand for SSS Further Mathematics in Lagos"", ""2018 edition - newer editions exist""]",1100,live,,31,11
+94,124,17,3,3,"[""data/covers/book_124.png""]",15,0,10,15,20,15,75,Resell,3050,"[""Good condition (score 75)"", ""Steady demand for SSS Accounting in Lagos"", ""Edition is recent - within 3 years""]",3050,live,,22,3
+95,132,23,6,6,"[""data/covers/book_132.png""]",15,7,20,15,20,15,92,Resell,2600,"[""Very good condition (score 92)"", ""Steady demand for SSS English Language in Rivers"", ""2022 edition - a newer edition may exist""]",2600,live,,9,0
+96,100,17,3,3,"[""data/covers/book_100.png""]",15,15,20,15,20,8,93,Resell,2050,"[""Very good condition (score 93)"", ""High demand for JSS Mathematics in Lagos"", ""Edition is recent - within 3 years""]",2050,live,,4,5
+97,101,21,5,5,"[""data/covers/book_101.png""]",7,15,10,4,20,15,71,Resell,1900,"[""Good condition (score 71)"", ""Steady demand for JSS English Language in Kano"", ""2019 edition - newer editions exist""]",1900,live,,32,5
+98,184,19,4,4,"[""data/covers/book_184.png""]",7,0,20,15,8,8,58,Repair/Donate,1300,"[""Fair condition - needs repair (score 58)"", ""Steady demand for SSS Literature in English in Kano"", ""Edition is recent - within 3 years""]",1300,live,,14,12
+99,31,26,8,8,"[""data/covers/book_031.png""]",15,7,20,15,0,8,65,Repair/Donate,750,"[""Fair condition - needs repair (score 65)"", ""Steady demand for Primary Civic Education in Imo"", ""2020 edition - a newer edition may exist""]",750,live,,28,6
+100,6,14,2,2,"[""data/covers/book_006.png""]",7,15,10,4,20,15,71,Resell,1750,"[""Good condition (score 71)"", ""High demand for SSS English Language in Lagos"", ""2018 edition - newer editions exist""]",1750,live,,1,10
+102,167,20,4,4,"[""data/covers/book_167.png""]",7,7,20,15,8,15,72,Resell,2000,"[""Good condition (score 72)"", ""Steady demand for SSS Biology in Kano"", ""2020 edition - a newer edition may exist""]",2000,live,,15,3
+103,53,19,4,4,"[""data/covers/book_053.png""]",15,0,20,4,20,15,74,Resell,1550,"[""Good condition (score 74)"", ""Steady demand for Primary English Language in Kano"", ""2021 edition - a newer edition may exist""]",1550,live,,8,6
+104,112,9,1,1,"[""data/covers/book_112.png""]",7,15,20,15,0,15,72,Resell,1350,"[""Good condition (score 72)"", ""Steady demand for JSS CRS/IRS in Lagos"", ""2017 edition - newer editions exist""]",1350,live,,8,9
+105,185,19,4,4,"[""data/covers/book_185.png""]",7,15,20,15,20,8,85,Resell,2050,"[""Good condition (score 85)"", ""Steady demand for SSS Geography in Kano"", ""Edition is recent - within 3 years""]",2050,live,,24,12
+106,29,23,6,6,"[""data/covers/book_029.png""]",0,0,20,10,8,8,46,Repair/Donate,650,"[""Fair condition - needs repair (score 46)"", ""Steady demand for Primary Basic Science in Rivers"", ""2017 edition - newer editions exist""]",650,live,,40,4
+107,74,4,8,8,"[""data/covers/book_074.png""]",7,15,20,4,20,15,81,Resell,2400,"[""Good condition (score 81)"", ""Steady demand for JSS Basic Technology in Imo"", ""2021 edition - a newer edition may exist""]",2400,live,,22,5
+108,179,21,5,5,"[""data/covers/book_179.png""]",7,15,10,4,20,15,71,Resell,1800,"[""Good condition (score 71)"", ""Steady demand for SSS Biology in Kano"", ""2017 edition - newer editions exist""]",1800,live,,8,6
+109,105,11,1,1,"[""data/covers/book_105.png""]",15,0,20,15,8,15,73,Resell,1550,"[""Good condition (score 73)"", ""High demand for JSS Basic Science in Lagos"", ""2017 edition - newer editions exist""]",1550,live,,4,10
+110,180,1,2,2,"[""data/covers/book_180.png""]",7,0,20,15,20,8,70,Resell,1850,"[""Good condition (score 70)"", ""High demand for SSS Chemistry in Lagos"", ""2021 edition - a newer edition may exist""]",1850,live,,39,0
+111,85,26,8,8,"[""data/covers/book_085.png""]",0,7,20,10,20,15,72,Resell,1900,"[""Good condition (score 72)"", ""Steady demand for JSS English Language in Imo"", ""2018 edition - newer editions exist""]",1900,live,,22,5
+112,65,11,1,1,"[""data/covers/book_065.png""]",7,15,20,15,20,15,92,Resell,1150,"[""Very good condition (score 92)"", ""Steady demand for Primary Basic Technology in Lagos"", ""2018 edition - newer editions exist""]",1150,live,,17,8
+113,176,11,1,1,"[""data/covers/book_176.png""]",15,7,20,4,20,15,81,Resell,2100,"[""Good condition (score 81)"", ""High demand for SSS Accounting in Lagos"", ""Edition is recent - within 3 years""]",2100,live,,26,12
+114,123,25,7,7,"[""data/covers/book_123.png""]",0,7,20,4,0,15,46,Repair/Donate,1300,"[""Fair condition - needs repair (score 46)"", ""Steady demand for SSS Geography in FCT"", ""2022 edition - a newer edition may exist""]",1300,live,,8,0
+115,174,16,3,3,"[""data/covers/book_174.png""]",7,0,0,15,8,15,45,Repair/Donate,900,"[""Fair condition - needs repair (score 45)"", ""High demand for SSS Further Mathematics in Lagos"", ""Edition is recent - within 3 years""]",900,live,,23,3
+116,20,17,3,3,"[""data/covers/book_020.png""]",0,15,20,15,20,0,70,Resell,800,"[""Good condition (score 70)"", ""Steady demand for Primary CRS/IRS in Lagos"", ""2018 edition - newer editions exist""]",800,live,,17,3
+117,35,17,3,3,"[""data/covers/book_035.png""]",15,15,10,15,20,0,75,Resell,1150,"[""Good condition (score 75)"", ""High demand for Primary Mathematics in Lagos"", ""2020 edition - a newer edition may exist""]",1150,live,,28,4
+118,147,19,4,4,"[""data/covers/book_147.png""]",7,7,10,4,20,15,63,Repair/Donate,1200,"[""Fair condition - needs repair (score 63)"", ""Steady demand for SSS Hausa in Kano"", ""2022 edition - a newer edition may exist""]",1200,live,,39,1
+119,171,19,4,4,"[""data/covers/book_171.png""]",7,15,20,10,8,15,75,Resell,2400,"[""Good condition (score 75)"", ""Steady demand for SSS Government in Kano"", ""2020 edition - a newer edition may exist""]",2400,live,,3,10
+120,173,12,2,2,"[""data/covers/book_173.png""]",15,0,20,10,20,15,80,Resell,2500,"[""Good condition (score 80)"", ""High demand for SSS Geography in Lagos"", ""2017 edition - newer editions exist""]",2500,live,,5,8
+121,34,2,1,1,"[""data/covers/book_034.png""]",15,7,0,15,0,0,37,Recycle,,[],,recycle_routed,,2,9
+122,193,14,2,2,"[""data/covers/book_193.png""]",7,7,10,4,0,0,28,Recycle,,[],,recycle_routed,,3,9
+123,126,12,2,2,"[""data/covers/book_126.png""]",0,15,0,4,20,0,39,Recycle,,[],,recycle_routed,,2,9
+124,195,12,2,2,"[""data/covers/book_195.png""]",7,0,0,10,8,0,25,Recycle,,[],,recycle_routed,,8,9
+125,177,13,2,2,"[""data/covers/book_177.png""]",0,7,20,10,0,0,37,Recycle,,[],,recycle_routed,,9,9
+126,188,10,1,1,"[""data/covers/book_188.png""]",0,0,10,10,8,0,28,Recycle,,[],,recycle_routed,,7,9
+127,161,12,2,2,"[""data/covers/book_161.png""]",0,15,0,15,8,0,38,Recycle,,[],,recycle_routed,,4,9
+128,140,9,1,1,"[""data/covers/book_140.png""]",0,7,10,4,0,0,21,Recycle,,[],,recycle_routed,,2,9
+129,159,11,1,1,"[""data/covers/book_159.png""]",0,0,0,10,0,0,10,Recycle,,[],,recycle_routed,,2,9
+130,125,11,1,1,"[""data/covers/book_125.png""]",15,15,0,4,0,0,34,Recycle,,[],,recycle_routed,,5,9
+131,2,15,3,3,"[""data/covers/book_002.png""]",0,15,0,15,0,0,30,Recycle,,[],,recycle_routed,,3,9
+132,107,17,3,3,"[""data/covers/book_107.png""]",0,0,0,10,8,8,26,Recycle,,[],,recycle_routed,,5,9
+133,54,18,3,3,"[""data/covers/book_054.png""]",0,15,0,15,0,8,38,Recycle,,[],,recycle_routed,,7,9
+134,45,17,3,3,"[""data/covers/book_045.png""]",0,0,10,4,8,8,30,Recycle,,[],,recycle_routed,,9,9
+135,15,19,4,4,"[""data/covers/book_015.png""]",0,0,10,4,20,0,34,Recycle,,[],,recycle_routed,,2,9
+136,16,21,5,5,"[""data/covers/book_016.png""]",0,7,10,4,8,8,37,Recycle,,[],,recycle_routed,,4,9
+137,157,21,5,5,"[""data/covers/book_157.png""]",7,7,20,4,0,0,38,Recycle,,[],,recycle_routed,,7,9
+138,172,23,6,6,"[""data/covers/book_172.png""]",7,7,0,4,8,8,34,Recycle,,[],,recycle_routed,,2,9
+139,114,22,6,6,"[""data/covers/book_114.png""]",7,0,0,15,0,0,22,Recycle,,[],,recycle_routed,,4,9
+140,170,25,7,7,"[""data/covers/book_170.png""]",7,0,0,10,0,8,25,Recycle,,[],,recycle_routed,,3,9
+141,136,26,8,8,"[""data/covers/book_136.png""]",7,0,0,4,8,15,34,Recycle,,[],,recycle_routed,,3,9
+142,184,13,2,2,"[""data/covers/book_184.png""]",7,15,20,4,20,8,74,Resell,2350,[],2350,sold,,160,9
+143,29,22,6,6,"[""data/covers/book_029.png""]",15,15,20,10,20,0,80,Resell,1700,[],1700,sold,,160,9
+144,3,13,2,2,"[""data/covers/book_003.png""]",0,7,20,10,20,15,72,Resell,2950,[],2950,sold,,160,9
+145,68,1,2,2,"[""data/covers/book_068.png""]",0,15,20,15,20,15,85,Resell,1750,[],1750,sold,,160,9
+146,88,15,3,3,"[""data/covers/book_088.png""]",7,15,20,15,8,8,73,Resell,1900,[],1900,sold,,160,9
+147,2,20,4,4,"[""data/covers/book_002.png""]",15,7,20,4,20,15,81,Resell,2450,[],2450,sold,,160,9
+148,73,15,3,3,"[""data/covers/book_073.png""]",0,15,10,15,20,15,75,Resell,2200,[],2200,sold,,160,9
+149,66,26,8,8,"[""data/covers/book_066.png""]",15,15,20,15,20,15,100,Resell,1550,[],1550,sold,,160,9
+150,116,11,1,1,"[""data/covers/book_116.png""]",15,7,20,15,8,15,80,Resell,3800,[],3800,sold,,160,9
+151,194,21,5,5,"[""data/covers/book_194.png""]",15,15,10,10,20,0,70,Resell,2250,[],2250,sold,,160,9
+152,175,3,4,4,"[""data/covers/book_175.png""]",7,7,20,15,8,15,72,Resell,2350,[],2350,sold,,160,9
+153,171,22,6,6,"[""data/covers/book_171.png""]",15,15,10,4,20,8,72,Resell,2400,[],2400,sold,,160,9
+154,69,22,6,6,"[""data/covers/book_069.png""]",15,0,20,10,20,8,73,Resell,1650,[],1650,sold,,160,9
+155,192,19,4,4,"[""data/covers/book_192.png""]",7,15,20,10,20,0,72,Resell,2450,[],2450,sold,,160,9
+156,134,19,4,4,"[""data/covers/book_134.png""]",15,15,20,15,20,15,100,Resell,3700,[],3700,sold,,160,9
+157,117,24,7,7,"[""data/covers/book_117.png""]",15,15,20,15,20,8,93,Resell,4000,[],4000,sold,,160,9
+158,199,18,3,3,"[""data/covers/book_199.png""]",0,0,20,15,20,15,70,Resell,2500,[],2500,sold,,160,9
+159,33,15,3,3,"[""data/covers/book_033.png""]",15,15,20,4,8,15,77,Resell,1700,[],1700,sold,,160,9
+160,85,20,4,4,"[""data/covers/book_085.png""]",15,15,0,10,20,15,75,Resell,2200,[],2200,sold,,160,9
+161,105,15,3,3,"[""data/covers/book_105.png""]",15,15,10,15,20,0,75,Resell,1900,[],1900,sold,,160,9
+162,53,19,4,4,"[""data/covers/book_053.png""]",7,15,20,15,20,8,85,Resell,1700,[],1700,sold,,160,9
+163,100,24,7,7,"[""data/covers/book_100.png""]",15,7,20,15,8,8,73,Resell,1650,[],1650,sold,,160,9
+164,27,19,4,4,"[""data/covers/book_027.png""]",15,7,20,15,8,15,80,Resell,1750,[],1750,sold,,160,9
+165,136,4,8,8,"[""data/covers/book_136.png""]",15,15,10,4,20,15,79,Resell,4000,[],4000,sold,,160,9
+166,47,3,4,4,"[""data/covers/book_047.png""]",15,7,10,15,8,15,70,Resell,1750,[],1750,sold,,160,9
+167,72,18,3,3,"[""data/covers/book_072.png""]",15,7,20,10,8,15,75,Resell,2100,[],2100,sold,,160,9
+168,173,26,8,8,"[""data/covers/book_173.png""]",7,15,10,15,20,8,75,Resell,2500,[],2500,sold,,160,9
+169,15,25,7,7,"[""data/covers/book_015.png""]",15,0,20,10,20,15,80,Resell,1750,[],1750,sold,,160,9
+170,84,16,3,3,"[""data/covers/book_084.png""]",15,7,0,15,20,15,72,Resell,1600,[],1600,sold,,160,9
+171,118,9,1,1,"[""data/covers/book_118.png""]",0,15,20,15,8,15,73,Resell,3700,[],3700,sold,,160,9
+172,101,26,8,8,"[""data/covers/book_101.png""]",7,15,20,10,20,8,80,Resell,2200,[],2200,sold,,160,9
+173,25,2,1,1,"[""data/covers/book_025.png""]",7,15,10,15,8,15,70,Resell,1550,[],1550,sold,,160,9
+174,8,10,1,1,"[""data/covers/book_008.png""]",15,15,20,4,20,8,82,Resell,1700,[],1700,sold,,160,9
+175,104,24,7,7,"[""data/covers/book_104.png""]",15,7,20,4,20,15,81,Resell,1900,[],1900,sold,,160,9
+176,183,10,1,1,"[""data/covers/book_183.png""]",7,15,20,15,20,15,92,Resell,2450,[],2450,sold,,160,9
+177,9,18,3,3,"[""data/covers/book_009.png""]",15,0,20,15,20,0,70,Resell,1750,[],1750,sold,,160,9
+178,189,22,6,6,"[""data/covers/book_189.png""]",15,15,20,15,0,8,73,Resell,2450,[],2450,sold,,160,9
+179,71,10,1,1,"[""data/covers/book_071.png""]",15,15,20,4,8,15,77,Resell,2100,[],2100,sold,,160,9
+180,200,3,4,4,"[""data/covers/book_200.png""]",0,7,20,10,20,15,72,Resell,2350,[],2350,sold,,160,9
+181,106,10,1,1,"[""data/covers/book_106.png""]",7,7,20,10,20,15,79,Resell,1700,[],1700,sold,,160,9
+182,139,13,2,2,"[""data/covers/book_139.png""]",15,7,10,10,20,8,70,Resell,3350,[],3350,sold,,160,9
+183,92,24,7,7,"[""data/covers/book_092.png""]",15,15,10,15,20,8,83,Resell,1700,[],1700,sold,,160,9
+184,17,3,4,4,"[""data/covers/book_017.png""]",15,7,20,4,20,8,74,Resell,1750,[],1750,sold,,160,9
+185,91,21,5,5,"[""data/covers/book_091.png""]",15,7,20,15,20,15,92,Resell,1700,[],1700,sold,,160,9
+186,81,18,3,3,"[""data/covers/book_081.png""]",15,7,10,10,20,15,77,Resell,2050,[],2050,sold,,160,9
+187,77,19,4,4,"[""data/covers/book_077.png""]",15,15,20,10,0,15,75,Resell,1900,[],1900,sold,,160,9
+188,79,16,3,3,"[""data/covers/book_079.png""]",15,15,20,15,8,8,81,Resell,1950,[],1950,sold,,160,9
+189,126,25,7,7,"[""data/covers/book_126.png""]",15,15,10,10,20,0,70,Resell,3200,[],3200,sold,,160,9
+190,125,23,6,6,"[""data/covers/book_125.png""]",0,15,10,10,20,15,70,Resell,3300,[],3300,sold,,160,9
+191,98,20,4,4,"[""data/covers/book_098.png""]",0,15,10,15,20,15,75,Resell,1700,[],1700,sold,,160,9
+192,83,4,8,8,"[""data/covers/book_083.png""]",15,7,10,15,20,15,82,Resell,2050,[],2050,sold,,160,9
+193,74,23,6,6,"[""data/covers/book_074.png""]",7,15,10,15,20,8,75,Resell,2200,[],2200,sold,,160,9
+194,16,4,8,8,"[""data/covers/book_016.png""]",15,0,20,4,20,15,74,Resell,1700,[],1700,sold,,160,9
+195,128,16,3,3,"[""data/covers/book_128.png""]",15,7,20,10,20,0,72,Resell,3300,[],3300,sold,,160,9
+196,78,16,3,3,"[""data/covers/book_078.png""]",7,15,10,15,20,8,75,Resell,2150,[],2150,sold,,160,9
+197,148,12,2,2,"[""data/covers/book_148.png""]",15,15,20,4,20,15,89,Resell,3250,[],3250,sold,,160,9
+198,63,10,1,1,"[""data/covers/book_063.png""]",15,15,10,15,8,8,71,Resell,1600,[],1600,sold,,160,9
+199,58,19,4,4,"[""data/covers/book_058.png""]",0,15,10,10,20,15,70,Resell,1700,[],1700,sold,,160,9
+200,44,18,3,3,"[""data/covers/book_044.png""]",15,7,20,15,20,15,92,Resell,1700,[],1700,sold,,160,9
+201,19,14,2,2,"[""data/covers/book_019.png""]",15,15,10,15,20,8,83,Resell,1600,[],1600,sold,,160,9
+202,30,10,1,1,"[""data/covers/book_030.png""]",15,0,10,15,20,15,75,Resell,1550,[],1550,sold,,160,9
+203,97,3,4,4,"[""data/covers/book_097.png""]",7,15,20,4,20,8,74,Resell,2000,[],2000,sold,,160,9
+204,99,12,2,2,"[""data/covers/book_099.png""]",15,15,20,15,20,8,93,Resell,2050,[],2050,sold,,160,9
+205,161,13,2,2,"[""data/covers/book_161.png""]",15,7,10,10,20,15,77,Resell,3200,[],3200,sold,,160,9
+206,76,10,1,1,"[""data/covers/book_076.png""]",7,15,20,10,8,15,75,Resell,1850,[],1850,sold,,160,9
+207,111,23,6,6,"[""data/covers/book_111.png""]",7,15,20,10,20,0,72,Resell,2150,[],2150,sold,,160,9
+208,103,21,5,5,"[""data/covers/book_103.png""]",7,15,20,10,8,15,75,Resell,1850,[],1850,sold,,160,9
+209,32,16,3,3,"[""data/covers/book_032.png""]",7,15,20,4,20,15,81,Resell,1750,[],1750,sold,,160,9
+210,119,20,4,4,"[""data/covers/book_119.png""]",15,15,20,15,20,15,100,Resell,3400,[],3400,sold,,160,9
+211,43,10,1,1,"[""data/covers/book_043.png""]",0,15,20,10,20,15,80,Resell,1750,[],1750,sold,,160,9
+212,90,10,1,1,"[""data/covers/book_090.png""]",0,15,10,15,20,15,75,Resell,2200,[],2200,sold,,160,9
+213,31,19,4,4,"[""data/covers/book_031.png""]",7,15,10,10,20,15,77,Resell,1700,[],1700,sold,,160,9
+214,60,1,2,2,"[""data/covers/book_060.png""]",15,7,10,10,20,8,70,Resell,1700,[],1700,sold,,160,9
+215,102,9,1,1,"[""data/covers/book_102.png""]",15,15,10,15,20,8,83,Resell,2150,[],2150,sold,,160,9
+216,70,23,6,6,"[""data/covers/book_070.png""]",15,15,20,15,20,15,100,Resell,1700,[],1700,sold,,160,9
+217,39,1,2,2,"[""data/covers/book_039.png""]",15,7,10,15,20,15,82,Resell,1750,[],1750,sold,,160,9
+218,21,20,4,4,"[""data/covers/book_021.png""]",0,7,20,10,20,15,72,Resell,1550,[],1550,sold,,160,9
+219,112,20,4,4,"[""data/covers/book_112.png""]",15,15,10,4,20,8,72,Resell,1700,[],1700,sold,,160,9
+220,146,12,2,2,"[""data/covers/book_146.png""]",0,15,20,4,20,15,74,Resell,3400,[],3400,sold,,160,9
+221,109,14,2,2,"[""data/covers/book_109.png""]",7,7,20,15,20,8,77,Resell,1700,[],1700,sold,,160,9
+222,82,12,2,2,"[""data/covers/book_082.png""]",15,15,0,10,20,15,75,Resell,2050,[],2050,sold,,160,9
+223,86,18,3,3,"[""data/covers/book_086.png""]",7,7,20,10,20,8,72,Resell,1950,[],1950,sold,,160,9
+224,95,23,6,6,"[""data/covers/book_095.png""]",7,15,20,15,8,15,80,Resell,2150,[],2150,sold,,160,9
+225,80,19,4,4,"[""data/covers/book_080.png""]",7,7,10,15,20,15,74,Resell,1900,[],1900,sold,,160,9
+226,18,2,1,1,"[""data/covers/book_018.png""]",7,15,20,15,0,15,72,Resell,1500,[],1500,sold,,160,9
