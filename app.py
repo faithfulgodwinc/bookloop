@@ -75,7 +75,7 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small"):
         st.badge("Sample data", color="gray", icon=":material/dataset:")
     if user:
         if user.get("is_demo"):
-            st.badge("Demo account - seed data", color="gray", icon=":material/science:")
+            st.badge("Demo account", color="gray", icon=":material/science:")
         unread = services.unread_count(user["user_id"])
         with st.popover(f"{unread}" if unread else "", icon=":material/notifications:",
                         help="Notifications"):

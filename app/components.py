@@ -143,7 +143,7 @@ def auth_prompt(action_text: str | None, key: str, on_success_rerun: bool = True
                     if on_success_rerun:
                         st.rerun()
         with tab_demo:
-            st.caption("One tap, no typing. Demo accounts use seed data.")
+            st.caption("One tap, no typing. Shared demo logins for judges - use Create account for real testing.")
             cols = st.container(horizontal=True)
             for label, email in DEMO_ACCOUNTS:
                 if cols.button(label, key=f"{key}_demo_{email}"):
