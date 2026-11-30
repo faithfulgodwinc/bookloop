@@ -150,3 +150,17 @@ def test_vouchers_stay_inside_commission(fresh_db):
     rich = {**user(ADAEZE), "loop_points_balance": 5000}
     for price in (500, 1250, 3400, 6000):
         assert services.max_vouchers(rich, price) * 100 <= price * 0.08
+
+
+def test_new_recycler_account_is_connected_to_its_pickups(fresh_db):
+    r = services.register_user(full_name="Rec One", role="recycler", email="rec@example.com",
+                               password="secret1")
+    assert services.recycler_pickups(r) == []
+    with db.connect() as conn:
+        conn.execute("UPDATE Recyclers SET user_id=NULL WHERE recycler_id=1")
+    services.save_recycler(user(ADMIN), recycler_id=1, business_name="GreenPaper",
+                           contact_name="Rec One", state="Lagos", clusters=["Lagos-Mainland"],
+                           rate=80, lat=6.58, lon=3.37, verified=True, note="checked",
+                           account_email="rec@example.com")
+    services.add_recycle_item(user(TUNDE), 1, book_id=5)
+    assert any(x["status"] == "scheduled" for x in services.recycler_pickups(r))

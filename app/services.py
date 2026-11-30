@@ -147,6 +147,9 @@ def register_user(*, full_name: str, role: str, email: str, password: str,
         uid = cur.lastrowid
     log_audit(uid, "register", "user", uid, "Instant sign-up (FR-67)")
     # A self-declared role grants nothing at an existing school: an admin links the host.
+    if role == "recycler":
+        queue_admin("recycler_request", "user", uid,
+                    f"{full_name} signed up as a recycler. Check the business, then link it.")
     if school and role == "school_admin" and not created_point:
         queue_admin("host_request", "user", uid,
                     f"{full_name} asks to host {school['name']}. Link them if genuine.")
@@ -2235,10 +2238,14 @@ def list_recyclers() -> list[dict]:
 
 def save_recycler(actor: dict, *, recycler_id: int | None, business_name: str,
                   contact_name: str, state: str, clusters: list[str], rate: int,
-                  lat: float | None, lon: float | None, verified: bool, note: str) -> None:
+                  lat: float | None, lon: float | None, verified: bool, note: str,
+                  account_email: str = "") -> None:
     """FR-32: verification needs business name, contact, clusters and an admin note."""
     if actor.get("role") != "platform_admin":
         raise ServiceError(config.ACCESS_DENIED)
+    account = get_user_by_email(account_email) if (account_email or "").strip() else None
+    if (account_email or "").strip() and (not account or account["role"] != "recycler"):
+        raise ServiceError("No Recycler account uses that email. Ask them to sign up first.")
     if verified and not (business_name and contact_name and clusters and note):
         raise ServiceError("To verify, add the business name, contact person, clusters served "
                            "and a verification note.")
@@ -2256,6 +2263,9 @@ def save_recycler(actor: dict, *, recycler_id: int | None, business_name: str,
                                (business_name, contact_name, state, json.dumps(clusters),
                                 int(rate), lat, lon, int(verified), note))
             recycler_id = cur.lastrowid
+        if account:
+            conn.execute("UPDATE Recyclers SET user_id=? WHERE recycler_id=?",
+                         (account["user_id"], recycler_id))
     log_audit(actor["user_id"], "recycler_saved", "recycler", recycler_id,
               f"verified={verified}, rate={rate}: {note}")
 

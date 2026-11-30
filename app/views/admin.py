@@ -251,12 +251,13 @@ def admin_page(actor: dict) -> None:
             lon = st.number_input("Longitude", value=float(r.get("lon") or 3.4), format="%.4f")
             ver = st.checkbox("Verified", value=bool(r.get("verified")))
             note = st.text_input("Verification note", value=r.get("verification_note") or "")
+            mail = st.text_input("Recycler's BookLoop account email (connects their pickups)")
             if st.form_submit_button("Save recycler"):
                 try:
                     services.save_recycler(actor, recycler_id=r.get("recycler_id"),
                                            business_name=name, contact_name=contact, state=state,
                                            clusters=cl, rate=rate, lat=lat, lon=lon,
-                                           verified=ver, note=note)
+                                           verified=ver, note=note, account_email=mail)
                     st.rerun()
                 except services.ServiceError as exc:
                     st.error(str(exc))

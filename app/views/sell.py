@@ -39,6 +39,16 @@ if d.get("recycled"):
     st.success("Sent to recycling. Drop the book at your school pool.",
                icon=":material/recycling:")
     pool = d["recycled"]
+    if not pool["items"] and pool["scheduled"]:
+        nxt = services.get_pickup(pool["scheduled"][0]["pickup_id"])
+        st.markdown(f"### The box is full: {nxt['est_kg']:.1f} kg")
+        st.markdown(f"**{nxt['business_name']}** has been told. Pickup booked for "
+                    f"**{ui.fmt_date(nxt['scheduled_date'])}, {config.PICKUP_WINDOW}**.")
+        st.progress(1.0)
+        if st.button("List another book", key="full_again"):
+            st.session_state.sell_draft = {}
+            st.rerun()
+        st.stop()
     st.markdown(f"This cluster: **{pool['kg']:.1f} kg of {pool['threshold_kg']:.0f} kg** for the "
                 "next pickup.")
     st.progress(min(1.0, pool["kg"] / pool["threshold_kg"]))
