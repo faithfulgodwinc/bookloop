@@ -28,9 +28,13 @@ run `python scripts/reset_demo.py`.
 
 No sign-in is needed to browse. The app opens on Home with real listings for everyone.
 
-## Two data modes: live pilot (default) and sample demo
+## Two data modes: sample demo (default, for judges) and live pilot
 
-**Pilot mode (default)** is for real testing with real people and real books:
+Each mode has its own database file (`bookloop-demo.db`, `bookloop.db`); set `BOOKLOOP_MODE=pilot` to
+open the pilot. Switching never touches the other file. The shared demo admin cannot sign in to a
+pilot, download backups, or see real emails. Pickup codes lock after five tries.
+
+**Pilot mode** is for real testing with real people and real books:
 
 * The site starts with the 200-title catalogue and the six one-tap demo login accounts - and
   **nothing fake**: no schools, listings, people, orders or history.
@@ -47,8 +51,7 @@ No sign-in is needed to browse. The app opens on Home with real listings for eve
 
 **Sample demo mode** loads the full seed dataset (Appendix E baseline, labelled "Sample data" in
 the header) - a backup for judging if the pilot is thin. Switch either way in **Admin > Reset
-demo** (type `RESET`). Both wipe all data. Set `BOOKLOOP_MODE=demo` to make a fresh install
-start in sample mode.
+demo** (type `RESET`). Both wipe all data. 
 
 **Testing with minors:** get school or parental consent before students under 18 join; ask
 testers to use a first name only if they prefer (leaderboards already show first name + initial),
@@ -160,15 +163,14 @@ unchanged for the next state or country - only seed/reference data changes.
 
 | Model | Algorithm | Training rows | Test result | Floor |
 |---|---|---|---|---|
-| ML-01 Demand Forecast | RandomForestClassifier (200 trees, depth 8) | 432 synthetic cell-terms | accuracy 0.954, macro F1 0.954; most-frequent dummy 0.356 | >= 0.65 and above dummy - pass |
+| ML-01 Demand Forecast | RandomForestClassifier (200 trees, depth 8) | 432 synthetic cell-terms | accuracy 0.540, macro F1 0.536; most-frequent dummy 0.345 | above dummy - pass; >= 0.65 - **missed** |
 | ML-02 Fair Price Predictor | RandomForestRegressor (300 trees, depth 10) on price / new price | 1,200 synthetic copies | MAE N35.9, RMSE N51.4, R2 0.994; Ridge baseline MAE N236.7 | MAE <= 15% of mean new price (N813) - pass |
 | ML-03 Triage Classifier | RandomForestClassifier (200 trees) | 1,000 synthetic copies | accuracy 1.000 | >= 0.90 - pass |
 
 Read these honestly: all three are trained on synthetic data generated from BookLoop's own rules
 and seed catalogue. They prove the pipeline works end to end; they are not evidence of real-world
 accuracy. ML-03 labels are rule-derived, so 1.000 is expected - its value is flagging borderline
-copies for photo review. An earlier ML-01 version labelled cells with one noisy Poisson draw and
-scored 0.54 (below the floor); the notebook says so. Every model has a rule fallback with the same
+copies for photo review. ML-01 beats the baseline but misses the 0.65 floor on a deliberately noisy synthetic outcome. A variant with noise-free labels scored 0.954; we do not claim it, because it mostly re-learns the formula that made the labels. Every model has a rule fallback with the same
 inputs and outputs - delete the `.pkl` files and every flow still works (Admin shows a banner).
 
 To retrain: `python scripts/build_notebook.py && python scripts/run_notebook.py`.
@@ -177,7 +179,7 @@ The model files need scikit-learn 1.9.1 (pinned); with another version the app f
 ## Tests and the Hour 10 test log
 
 ```bash
-python -m pytest -q        # 78 passed
+python -m pytest -q        # 93 passed
 ```
 
 | Area | Covered by |
@@ -235,7 +237,7 @@ database and every tester's photo - lives in `BOOKLOOP_DATA_DIR`, which points a
    (`railway.json` sets the health check `/_stcore/health`).
 2. On the service: **Settings > Volumes > Add volume**, mount path **`/data`**.
 3. **Variables:** `BOOKLOOP_DATA_DIR=/data` (already the Dockerfile default) and
-   `BOOKLOOP_MODE=pilot` (or `demo` for a sample-data first start).
+   `BOOKLOOP_MODE=demo` for judges (default) or `pilot` for real testing.
 4. **Settings > Networking > Generate domain** - that URL is the judges' and testers' link.
 
 The first start creates the database on the volume. Pushing to `main` redeploys; the volume keeps

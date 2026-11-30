@@ -128,3 +128,25 @@ def test_pilot_reset_clears_helpers(fresh_db):
     with db.connect() as conn:
         assert conn.execute("SELECT COUNT(*) FROM PickupHelpers").fetchone()[0] == 0
     assert config.POINT_KINDS["library"] == "Library"
+
+
+def test_pickup_code_cannot_be_guessed(fresh_db):
+    order = paid_order()
+    wrong = "0000" if order["pickup_code"] != "0000" else "1111"
+    for _ in range(5):
+        with pytest.raises(services.ServiceError, match="does not match"):
+            services.seller_confirm_handover(order["order_id"], user(TUNDE), wrong)
+    with pytest.raises(services.ServiceError, match="Too many"):
+        services.seller_confirm_handover(order["order_id"], user(TUNDE), order["pickup_code"])
+
+
+def test_refund_before_collection_relists(fresh_db):
+    order = paid_order()
+    payments.refund_payment(order["order_id"], None, "Never dropped off", user(ADMIN))
+    assert services.get_listing(101)["status"] == "live"
+
+
+def test_vouchers_stay_inside_commission(fresh_db):
+    rich = {**user(ADAEZE), "loop_points_balance": 5000}
+    for price in (500, 1250, 3400, 6000):
+        assert services.max_vouchers(rich, price) * 100 <= price * 0.08

@@ -200,6 +200,7 @@ def sponsor_fund_order(order_id: int, actor: dict) -> dict:
                      "sponsor', updated_at=? WHERE order_id=? AND status='simulated_pending'",
                      (ts, order_id))
         conn.execute("UPDATE Orders SET sponsor_funded=1, sponsor_id=?, buyer_pays_ngn=0, "
+                     "commission_ngn=0, school_fee_ngn=0, seller_credit_ngn=price_ngn, "
                      "voucher_ngn=0, payment_reference=? WHERE order_id=?",
                      (sponsor_id, ref, order_id))
         conn.execute(
@@ -312,8 +313,10 @@ def refund_payment(order_id: int, amount_ngn: int | None, reason: str, actor: di
         action = "expire_after_refund" if final_status == "expired" else "refunded"
         svc.transition(conn, order_id, action, actor_id, "Simulated refund recorded")
         # The listing returns to live only after the simulated refund is recorded.
-        conn.execute("UPDATE Listings SET status='live' WHERE listing_id=? AND status IN "
-                     "('reserved','sold')", (order["listing_id"],))
+        # ...unless the buyer already collected it: that copy is no longer on the shelf.
+        conn.execute("UPDATE Listings SET status=? WHERE listing_id=? AND status IN "
+                     "('reserved','sold')",
+                     ("withdrawn" if order["collected_at"] else "live", order["listing_id"]))
     svc.reverse_points_for("order", order_id)
     svc.log_audit(actor_id, "refund_simulated", "order", order_id, reason)
     return svc.get_order(order_id)

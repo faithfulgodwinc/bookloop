@@ -325,7 +325,7 @@ def test_tc32_refund_reverses_points_and_payout(fresh_db):
     assert o["payment"]["status"] == "refunded_simulated"
     assert o["payout"]["status"] == "payout_simulated_reversed"
     assert services.points_balance(TUNDE) == bal_t - 50
-    assert services.get_listing(101)["status"] == "live"
+    assert services.get_listing(101)["status"] == "withdrawn"  # the buyer has the copy
 
 
 def test_much_worse_cancels_at_no_fault_to_buyer(fresh_db):
@@ -397,7 +397,7 @@ def test_tc17_sponsor_funded_order(fresh_db):
     assert paid["status"] == "paid_simulated" and paid["sponsor_funded"] == 1
     assert paid["buyer_pays_ngn"] == 0
     assert services.sponsor_balance() == bal - paid["price_ngn"]
-    assert paid["seller_credit_ngn"] == paid["price_ngn"] - paid["commission_ngn"]
+    assert paid["seller_credit_ngn"] == paid["price_ngn"]  # FR-39: settled in full
 
 
 # ---- Search and location (FR-19, FR-20, FR-57 to FR-62) ----------------------------

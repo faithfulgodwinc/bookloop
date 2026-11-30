@@ -2,9 +2,9 @@
   "ML-01 demand": {
     "algorithm": "RandomForestClassifier(200, max_depth=8)",
     "rows": 432,
-    "test_accuracy": 0.954,
-    "macro_f1": 0.954,
-    "dummy_accuracy": 0.356
+    "test_accuracy": 0.54,
+    "macro_f1": 0.536,
+    "dummy_accuracy": 0.345
   },
   "ML-02 price": {
     "algorithm": "RandomForestRegressor",

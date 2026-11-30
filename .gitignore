@@ -1,4 +1,5 @@
 data/bookloop.db
+data/bookloop-demo.db*
 data/bookloop.db-*
 data/uploads/
 __pycache__/

@@ -54,7 +54,7 @@ def current_user() -> dict | None:
         sign_out()
         return None
     user = services.get_user(uid)
-    if not user or user["status"] == "suspended":
+    if not user or user["status"] == "suspended" or services.demo_admin_blocked(user):
         sign_out()
         return None
     return user

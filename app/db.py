@@ -635,6 +635,8 @@ def migrate(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE Orders ADD COLUMN handover_mode TEXT")
     if "drop_reminded" not in _columns(conn, "Orders"):
         conn.execute("ALTER TABLE Orders ADD COLUMN drop_reminded INTEGER DEFAULT 0")
+    if "code_attempts" not in _columns(conn, "Orders"):
+        conn.execute("ALTER TABLE Orders ADD COLUMN code_attempts INTEGER DEFAULT 0")
     conn.execute("INSERT OR IGNORE INTO Settings VALUES ('school_fee_pct', ?)",
                  (str(config.SCHOOL_FEE_PCT),))
     conn.execute("INSERT OR IGNORE INTO Settings VALUES ('schema_version', '2')")

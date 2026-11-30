@@ -20,7 +20,11 @@ import os  # noqa: E402
 
 # "pilot" = real testing: catalogue + demo login doors only, testers add schools and books.
 # "demo"  = full sample dataset (Appendix E baseline). Admin can switch with Reset.
-DEFAULT_DATA_MODE = os.environ.get("BOOKLOOP_MODE", "pilot")
+DEFAULT_DATA_MODE = os.environ.get("BOOKLOOP_MODE", "demo")
+# Separate files: switching the site between judge demo and pilot never touches the other.
+if DEFAULT_DATA_MODE == "demo":
+    DB_PATH = STORAGE_DIR / "bookloop-demo.db"
+CODE_MAX_ATTEMPTS = 5
 
 TIMEZONE = "Africa/Lagos"  # WAT, UTC+1
 CURRENCY = "NGN"

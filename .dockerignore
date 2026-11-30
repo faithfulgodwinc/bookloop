@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 data/bookloop.db
+data/bookloop-demo.db*
 data/bookloop.db-*
 data/uploads/
 .pytest_cache/

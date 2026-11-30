@@ -126,9 +126,12 @@ def register_user(*, full_name: str, role: str, email: str, password: str,
         gender = "prefer_not_to_say"
     if get_user_by_email(email):
         raise DuplicateEmail("An account already uses this email. Sign in with it instead.")
+    created_point = False
     if new_school and not school_id and (new_school.get("name") or "").strip():
+        before = {s["school_id"] for s in list_schools()}
         school_id = add_school(name=new_school["name"], state=new_school.get("state"),
                                lga=new_school.get("lga"))["school_id"]
+        created_point = school_id not in before
     school = get_school(school_id) if school_id else None
     if school and not state:
         state = school["state"]
@@ -143,7 +146,11 @@ def register_user(*, full_name: str, role: str, email: str, password: str,
              home_lga or (school["lga"] if school else None), now_iso()))
         uid = cur.lastrowid
     log_audit(uid, "register", "user", uid, "Instant sign-up (FR-67)")
-    if school and role == "school_admin" and not school.get("admin_user_id"):
+    # A self-declared role grants nothing at an existing school: an admin links the host.
+    if school and role == "school_admin" and not created_point:
+        queue_admin("host_request", "user", uid,
+                    f"{full_name} asks to host {school['name']}. Link them if genuine.")
+    if school and role == "school_admin" and created_point:
         with db.connect() as conn:
             conn.execute("UPDATE Schools SET admin_user_id=? WHERE school_id=?",
                          (uid, school["school_id"]))
@@ -152,6 +159,12 @@ def register_user(*, full_name: str, role: str, email: str, password: str,
         notify(school["admin_user_id"], "verification_request",
                {"message": f"{full_name} asked for the Verified by school badge."})
     return get_user(uid)
+
+
+def demo_admin_blocked(user: dict) -> bool:
+    """The demo admin password is public, so it works on sample data only."""
+    return bool(user.get("is_demo") and user.get("role") == "platform_admin"
+                and db.data_mode() == "pilot")
 
 
 def login(identifier: str, password: str) -> tuple[dict | None, str | None]:
@@ -178,6 +191,8 @@ def login(identifier: str, password: str) -> tuple[dict | None, str | None]:
             return None, "We could not find that email and password. Check them and try again."
         conn.execute("UPDATE Users SET failed_logins=0, locked_until=NULL WHERE user_id=?",
                      (row["user_id"],))
+    if demo_admin_blocked(dict(row)):
+        return None, "The shared demo admin is switched off while real people use BookLoop."
     if row["status"] == "suspended":
         return None, ("This account is suspended. Contact BookLoop support if you think this "
                       "is a mistake.")
@@ -277,9 +292,8 @@ def managed_points(user: dict | None) -> list[dict]:
     with db.connect() as conn:
         rows = conn.execute(
             "SELECT * FROM Schools WHERE admin_user_id=? OR school_id IN "
-            "(SELECT school_id FROM PickupHelpers WHERE user_id=?) OR (? = 'school_admin' AND "
-            "school_id=?) ORDER BY name",
-            (user["user_id"], user["user_id"], user.get("role"), user.get("school_id"))).fetchall()
+            "(SELECT school_id FROM PickupHelpers WHERE user_id=?) ORDER BY name",
+            (user["user_id"], user["user_id"])).fetchall()
     return [dict(r) for r in rows]
 
 
@@ -288,9 +302,7 @@ def is_point_host(user: dict, school_id: int) -> bool:
     if user.get("role") == "platform_admin":
         return True
     point = get_school(school_id) or {}
-    if point.get("admin_user_id") == user["user_id"]:
-        return True
-    return user.get("role") == "school_admin" and user.get("school_id") == school_id
+    return point.get("admin_user_id") == user["user_id"]
 
 
 def is_point_helper(user: dict, school_id: int) -> bool:
@@ -1021,7 +1033,9 @@ def can_reserve(user: dict | None, lst: dict) -> tuple[bool, str | None]:
 def max_vouchers(user: dict, price: int) -> int:
     by_points = (user.get("loop_points_balance") or 0) // config.POINTS_VOUCHER_COST
     by_price = int(price * config.VOUCHER_MAX_PCT_OF_PRICE) // config.VOUCHER_VALUE_NGN
-    return max(0, min(by_points, by_price))
+    # Vouchers come out of BookLoop's own commission: rewards never outspend the fee.
+    by_fee = int(price * commission_pct() / 100) // config.VOUCHER_VALUE_NGN
+    return max(0, min(by_points, by_price, by_fee))
 
 
 def _pickup_code(conn, school_id: int) -> str:
@@ -1233,7 +1247,7 @@ def complete_with_code(order_id: int, code: str, actor: dict) -> dict:
     _require_school_authority(actor, o["pickup_school_id"])
     if o["status"] != "dropped_at_school":
         raise ServiceError("This book has not been dropped at the school yet.")
-    if (code or "").strip() != o["pickup_code"]:
+    if not _code_ok(o, code):
         raise ServiceError("That pickup code does not match. Ask the buyer to show the code in "
                            "My Books.")
     with db.connect() as conn:
@@ -1245,6 +1259,23 @@ def complete_with_code(order_id: int, code: str, actor: dict) -> dict:
     return _completion_effects(order_id)
 
 
+def _code_ok(order: dict, code: str) -> bool:
+    """Five tries per order, counted before the check, so a code cannot be guessed."""
+    with db.connect() as conn:
+        cur = conn.execute("UPDATE Orders SET code_attempts=COALESCE(code_attempts,0)+1 WHERE "
+                           "order_id=? AND COALESCE(code_attempts,0) < ?",
+                           (order["order_id"], config.CODE_MAX_ATTEMPTS))
+        allowed = cur.rowcount == 1
+    if not allowed:
+        raise ServiceError("Too many wrong codes. This handover is locked for safety. Ask "
+                           "BookLoop support to help.")
+    ok = hmac.compare_digest((code or "").strip().encode(), order["pickup_code"].encode())
+    if not ok and (order.get("code_attempts") or 0) + 1 >= config.CODE_MAX_ATTEMPTS:
+        queue_admin("pickup_code_locked", "order", order["order_id"],
+                    "Five wrong pickup codes. Check with the buyer, then refund or resolve.")
+    return ok
+
+
 def seller_confirm_handover(order_id: int, seller: dict, code: str) -> dict:
     """Self-service handover: buyer and seller meet at the pickup point, the buyer shows
     their 4-digit code and the seller types it in. No staff needed; staff handle only
@@ -1254,7 +1285,7 @@ def seller_confirm_handover(order_id: int, seller: dict, code: str) -> dict:
         raise ServiceError(config.ACCESS_DENIED)
     if o["status"] not in ("paid_simulated", "dropped_at_school"):
         raise ServiceError("This order is not waiting for a handover.")
-    if (code or "").strip() != o["pickup_code"]:
+    if not _code_ok(o, code):
         raise ServiceError("That code does not match. Ask the buyer to open My books and show "
                            "you their pickup code.")
     with db.connect() as conn:
@@ -2031,6 +2062,8 @@ def decide_verification(actor: dict, user_id: int, approve: bool, reason: str = 
     if not target:
         raise ServiceError("We could not find that student.")
     _require_school_authority(actor, target["school_id"], allow_helpers=False)
+    if not (get_school(target["school_id"]) or {}).get("verified"):
+        raise ServiceError("BookLoop must verify this school before it can give badges.")
     if not approve and not (reason or "").strip():
         raise ServiceError("Add a reason so the student knows what to fix.")
     status = "badge_verified" if approve else "badge_rejected"

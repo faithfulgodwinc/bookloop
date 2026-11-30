@@ -519,14 +519,11 @@ little or no importance), live listings, completed orders this term, term season
 term 2 = 1.0, term 3 = 0.8 - a documented assumption), core-subject flag and a student-base proxy
 (active student accounts per state at pilot scale - a demo assumption).
 
-**Label rule (stated plainly):** expected next-term orders per 100 students (the proxy) - top
-third High, middle Medium, bottom Low. The expected rate is built from this term's orders
-(persistence 0.7), the cell's base rate at next term's seasonality, and +15% scarcity pressure
-when live supply is below orders. Most inputs to that rate are visible features (orders, supply,
-state student base, core flag, term), so test accuracy is high. **That shows the pipeline works
-end to end on synthetic data; it is not evidence of real-world forecast skill.** An earlier
-version labelled cells with one Poisson draw of next-term orders; it scored 0.54 (below the 0.65
-floor) because single small counts are mostly noise - we report that here rather than hide it. This is a demo model on synthetic seed data, **not a national forecast**.
+**Label rule (stated plainly):** next-term orders per 100 students from one noisy synthetic draw:
+top third High, middle Medium, bottom Low. The model is compared with a dummy and may miss the 0.65
+floor; we report what it scores. A variant labelled with the generator's noise-free rate scored
+0.954. We do not claim that as skill, because it mostly re-learns the formula that made the labels.
+This is a demo model on synthetic data, **not a national forecast**.
 """)
 
 code("""
@@ -545,13 +542,11 @@ for year in range(3):
                 cell = {"state": state, "group": group, "live_listings": live,
                         "completed_orders": orders}
                 feat = ml.demand_feature_row(cell, ctx, tm)
-                # Next-term expected demand: persistence of this term's orders + the cell's base
-                # rate at next term's seasonality + scarcity pressure when supply < orders.
-                # The label uses this expected rate (the demand level), not one noisy draw.
+                # Outcome: one noisy draw of next term's orders (what a real forecast faces).
                 nxt_tm = config.TERM_MULTIPLIER[term % 3 + 1]
                 pressure = 1 + 0.15 * (live < max(1, orders))
-                expected_next = max(0.1, orders * 0.7 + base * nxt_tm * 0.6) * pressure
-                cell_rows.append({**feat, "next_per_100": expected_next / students * 100})
+                next_orders = rng.poisson(max(0.1, orders * 0.7 + base * nxt_tm * 0.6) * pressure)
+                cell_rows.append({**feat, "next_per_100": next_orders * nxt_tm / students * 100})
 dem = pd.DataFrame(cell_rows)
 dem["label"] = ml.tercile_labels(dem["next_per_100"].tolist())
 print(dem.shape)

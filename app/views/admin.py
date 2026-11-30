@@ -185,7 +185,9 @@ def admin_page(actor: dict) -> None:
                     st.rerun()
 
     with tabs[2]:
-        st.dataframe(services.list_users(), hide_index=True)
+        shared = bool(actor.get("is_demo"))
+        st.dataframe([{**u, "email": "hidden" if shared and not str(u["email"]).endswith(
+            "@demo.bookloop") else u["email"]} for u in services.list_users()], hide_index=True)
         with st.form("suspend_user"):
             uid = st.number_input("User ID", min_value=1, step=1)
             reason = st.text_input("Reason (kept in the audit log)")
@@ -385,13 +387,17 @@ def admin_page(actor: dict) -> None:
                     f" since {ui.fmt_date(db.data_since())}.")
         st.warning("Both options drop ALL data: every account, school, listing and order is "
                    "removed. Export anything you need first.")
-        choice = st.radio("Start again with", [
+        modes = [
             "Empty pilot - real testers add their own schools and books",
-            "Sample demo data - the Appendix E baseline (backup for judging)"], key="reset_mode")
+            "Sample demo data - the Appendix E baseline (backup for judging)"]
+        choice = st.radio("Start again with", modes[1:] if actor.get("is_demo") else modes,
+                          key="reset_mode")
         st.markdown("**Backup first.** Download the database and every tester photo as one zip.")
-        if st.button("Prepare backup", icon=":material/backup:"):
+        if actor.get("is_demo"):
+            st.caption("Backups are off for the shared demo admin: they hold account data.")
+        elif st.button("Prepare backup", icon=":material/backup:"):
             st.session_state.backup_zip = db.backup_zip()
-        if st.session_state.get("backup_zip"):
+        if st.session_state.get("backup_zip") and not actor.get("is_demo"):
             st.download_button("Download backup (.zip)", st.session_state.backup_zip,
                                file_name=f"bookloop-backup-{db.now():%Y%m%d-%H%M}.zip",
                                mime="application/zip")

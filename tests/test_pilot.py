@@ -56,7 +56,11 @@ def test_tester_adds_school_lists_and_sells(pilot_db, png_bytes):
     teacher = services.register_user(full_name="Mrs Bello", role="school_admin",
                                      email="bello@example.com", password="secret1",
                                      school_id=school["school_id"])
-    assert services.get_school(school["school_id"])["admin_user_id"] == teacher["user_id"]
+    with pytest.raises(services.ServiceError):   # a self-declared role grants nothing
+        services.school_admin_drop(order["order_id"], teacher, "Match")
+    assert any(q["kind"] == "host_request" for q in services.admin_queue())
+    services.link_user_school(services.get_user(7), teacher["user_id"], school["school_id"], True)
+    assert services.login("admin@demo.bookloop", "demo1234")[0] is None
     services.school_admin_drop(order["order_id"], teacher, "Match")
     code = services.get_order(order["order_id"])["pickup_code"]
     services.complete_with_code(order["order_id"], code, teacher)
