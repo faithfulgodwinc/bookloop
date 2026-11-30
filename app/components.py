@@ -382,7 +382,7 @@ def distance_line(item: dict) -> str:
 
 
 def listing_card(item: dict, key: str) -> None:
-    with st.container(border=True, width=172, gap="xsmall"):
+    with st.container(border=True, width=164, gap="xsmall"):
         photo(item["photos"][0] if item.get("photos") else item.get("cover_path"), item["title"])
         title = item["title"] if len(item["title"]) <= 60 else item["title"][:57] + "..."
         st.markdown(f"**{title}**")
